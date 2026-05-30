@@ -1,0 +1,2502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEET 2026 – Organic Chemistry Master Notes</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg: #0d0f1a;
+    --surface: #131626;
+    --card: #1a1e32;
+    --border: #252a45;
+    --accent: #e8b84b;
+    --accent2: #6c9fff;
+    --accent3: #ff6b9d;
+    --accent4: #4ecca3;
+    --text: #e8eaf6;
+    --text2: #9ea8c4;
+    --correct: #4ecca3;
+    --wrong: #ff6b6b;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Serif 4', serif;
+    min-height: 100vh;
+    line-height: 1.7;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: linear-gradient(135deg, #0d0f1a 0%, #1a1030 50%, #0d1a2a 100%);
+    border-bottom: 2px solid var(--accent);
+    padding: 28px 40px 24px;
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; gap: 20px;
+  }
+  .site-header .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 900;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+  }
+  .site-header .subtitle {
+    font-size: 0.85rem; color: var(--text2);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .progress-bar-wrap {
+    flex: 1; background: var(--border);
+    border-radius: 20px; height: 6px; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 20px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+
+  /* LAYOUT */
+  .main-layout {
+    display: flex; min-height: calc(100vh - 90px);
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 280px; min-width: 280px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 20px 0;
+    overflow-y: auto;
+    position: sticky; top: 90px;
+    height: calc(100vh - 90px);
+  }
+  .sidebar-section {
+    padding: 8px 16px 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem; color: var(--accent);
+    letter-spacing: 2px; text-transform: uppercase;
+  }
+  .sidebar-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+    font-size: 0.88rem; color: var(--text2);
+  }
+  .sidebar-item:hover { background: var(--card); color: var(--text); border-left-color: var(--border); }
+  .sidebar-item.active { background: var(--card); color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
+  .sidebar-item .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; color: var(--accent2); min-width: 20px;
+  }
+  .sidebar-item .done-badge {
+    margin-left: auto; font-size: 0.75rem; color: var(--correct);
+  }
+
+  /* CONTENT */
+  .content {
+    flex: 1; padding: 40px 48px;
+    max-width: 900px;
+    overflow-y: auto;
+  }
+
+  /* CHAPTER HEADER */
+  .chapter-header {
+    margin-bottom: 36px;
+  }
+  .chapter-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; color: var(--accent);
+    letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .chapter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; font-weight: 900;
+    color: var(--text); line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .chapter-desc {
+    color: var(--text2); font-size: 1rem;
+    max-width: 680px;
+  }
+
+  /* CONCEPT CARD */
+  .concept-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 32px;
+    overflow: hidden;
+  }
+  .concept-header {
+    background: linear-gradient(135deg, #1e2540, #252c4a);
+    padding: 18px 24px;
+    display: flex; align-items: center; gap: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .concept-num {
+    background: var(--accent);
+    color: #000; border-radius: 8px;
+    padding: 4px 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem; font-weight: 600;
+    white-space: nowrap;
+  }
+  .concept-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700;
+    color: var(--text);
+  }
+  .concept-body {
+    padding: 24px;
+  }
+
+  /* THEORY BLOCK */
+  .theory {
+    margin-bottom: 20px;
+  }
+  .theory h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; color: var(--accent2);
+    margin-bottom: 8px;
+  }
+  .theory p { color: var(--text2); font-size: 0.95rem; margin-bottom: 10px; }
+  .theory ul { padding-left: 20px; }
+  .theory ul li { color: var(--text2); font-size: 0.95rem; margin-bottom: 6px; }
+  .theory strong { color: var(--text); }
+  .theory em { color: var(--accent); font-style: normal; font-weight: 600; }
+
+  /* FORMULA BOX */
+  .formula-box {
+    background: #0a0d1a;
+    border: 1px solid var(--accent2);
+    border-left: 4px solid var(--accent2);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88rem;
+    color: var(--accent4);
+    line-height: 1.8;
+  }
+  .formula-box .label {
+    font-size: 0.65rem; color: var(--text2);
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 6px; display: block;
+  }
+
+  /* HIGHLIGHT BOXES */
+  .highlight-box {
+    border-radius: 8px; padding: 14px 18px;
+    margin: 14px 0; font-size: 0.92rem;
+  }
+  .highlight-box.trick {
+    background: rgba(232,184,75,0.08);
+    border-left: 3px solid var(--accent);
+    color: #d4a830;
+  }
+  .highlight-box.important {
+    background: rgba(108,159,255,0.08);
+    border-left: 3px solid var(--accent2);
+    color: #7faeff;
+  }
+  .highlight-box.warning {
+    background: rgba(255,107,107,0.08);
+    border-left: 3px solid var(--wrong);
+    color: #ff8e8e;
+  }
+  .highlight-box.example {
+    background: rgba(78,204,163,0.08);
+    border-left: 3px solid var(--accent4);
+    color: var(--accent4);
+  }
+  .highlight-box strong { color: inherit; }
+
+  /* DIVIDER */
+  .section-divider {
+    height: 1px; background: var(--border);
+    margin: 20px 0;
+  }
+
+  /* PRACTICE SECTION */
+  .practice-section {
+    background: linear-gradient(135deg, #101525, #0f1a28);
+    border: 1px solid #2a3555;
+    border-top: 3px solid var(--accent2);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-top: 8px;
+  }
+  .practice-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--accent2);
+    margin-bottom: 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .practice-section h3 .icon {
+    background: var(--accent2);
+    color: #000; border-radius: 6px;
+    padding: 2px 8px; font-size: 0.7rem;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* QUESTION */
+  .question-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .question-text {
+    font-size: 0.95rem; color: var(--text);
+    margin-bottom: 14px; line-height: 1.6;
+  }
+  .question-text .qnum {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--accent); font-weight: 600;
+    margin-right: 8px;
+  }
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .option-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--text2);
+    cursor: pointer;
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.88rem;
+    text-align: left;
+    transition: all 0.2s;
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .option-btn:hover:not(:disabled) {
+    background: var(--card); color: var(--text);
+    border-color: var(--accent2);
+    transform: translateY(-1px);
+  }
+  .option-btn .opt-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem; color: var(--accent);
+    min-width: 18px; font-weight: 600;
+  }
+  .option-btn.correct {
+    background: rgba(78,204,163,0.15);
+    border-color: var(--correct);
+    color: var(--correct);
+  }
+  .option-btn.wrong {
+    background: rgba(255,107,107,0.12);
+    border-color: var(--wrong);
+    color: var(--wrong);
+  }
+  .option-btn:disabled { cursor: not-allowed; }
+
+  /* REVEAL ANSWER */
+  .answer-reveal {
+    display: none;
+    background: rgba(78,204,163,0.06);
+    border: 1px solid rgba(78,204,163,0.25);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-top: 12px;
+    font-size: 0.88rem;
+  }
+  .answer-reveal.show { display: block; animation: fadeIn 0.3s ease; }
+  .answer-reveal .answer-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; color: var(--correct);
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 6px; display: block;
+  }
+  .answer-reveal .explanation { color: var(--text2); line-height: 1.6; }
+  .answer-reveal strong { color: var(--correct); }
+
+  @keyframes fadeIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+
+  /* ASSERTION-REASON */
+  .ar-block {
+    background: linear-gradient(135deg, #130f20, #0f1525);
+    border: 1px solid #3a2a55;
+    border-top: 3px solid var(--accent3);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .ar-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; color: var(--accent3);
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .ar-statement {
+    font-size: 0.92rem; margin-bottom: 8px; color: var(--text);
+    padding: 8px 12px;
+    border-radius: 6px;
+  }
+  .ar-statement.assertion { background: rgba(255,107,157,0.08); }
+  .ar-statement.reason { background: rgba(108,159,255,0.08); }
+  .ar-statement span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; font-weight: 600;
+    margin-right: 8px;
+  }
+  .ar-statement.assertion span { color: var(--accent3); }
+  .ar-statement.reason span { color: var(--accent2); }
+  .ar-options {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6px; margin-top: 12px;
+    font-size: 0.8rem;
+  }
+  .ar-options .option-btn { font-size: 0.8rem; }
+
+  /* MULTI-CONCEPT DRILL */
+  .drill-section {
+    background: linear-gradient(135deg, #0f1a14, #0d1520);
+    border: 1px solid #2a4535;
+    border-top: 3px solid var(--accent4);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-top: 32px;
+  }
+  .drill-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--accent4);
+    margin-bottom: 6px;
+  }
+  .drill-desc { font-size: 0.85rem; color: var(--text2); margin-bottom: 18px; }
+
+  /* NAV BUTTONS */
+  .nav-buttons {
+    display: flex; gap: 14px; margin-top: 36px;
+    padding-top: 24px; border-top: 1px solid var(--border);
+  }
+  .btn {
+    padding: 12px 28px;
+    border-radius: 10px; border: none;
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.9rem; cursor: pointer;
+    transition: all 0.2s; display: flex; align-items: center; gap: 8px;
+  }
+  .btn-primary {
+    background: var(--accent); color: #000; font-weight: 700;
+  }
+  .btn-primary:hover { background: #f0c55e; transform: translateY(-2px); }
+  .btn-secondary {
+    background: var(--card); color: var(--text2);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { background: var(--border); color: var(--text); }
+
+  /* SCORE TRACKER */
+  .score-row {
+    display: flex; gap: 20px; margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .score-chip {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem; color: var(--text2);
+  }
+  .score-chip span { color: var(--accent); font-size: 1rem; font-weight: 700; }
+
+  /* SCROLL */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .content { padding: 24px 20px; }
+    .options { grid-template-columns: 1fr; }
+    .ar-options { grid-template-columns: 1fr; }
+    .chapter-title { font-size: 1.8rem; }
+  }
+
+  /* Tooltip-like note */
+  .neet-tag {
+    display: inline-block;
+    background: rgba(255,107,157,0.15);
+    color: var(--accent3);
+    border: 1px solid rgba(255,107,157,0.3);
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem; padding: 2px 7px;
+    vertical-align: middle;
+    margin-left: 6px;
+  }
+
+  /* Table */
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.88rem; }
+  th {
+    background: var(--surface); color: var(--accent);
+    padding: 10px 14px; text-align: left;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+    letter-spacing: 1px; border: 1px solid var(--border);
+  }
+  td { padding: 9px 14px; border: 1px solid var(--border); color: var(--text2); }
+  tr:hover td { background: var(--surface); }
+
+  /* Page visibility */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* Home screen */
+  .home-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px; margin-top: 28px;
+  }
+  .home-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 22px;
+    cursor: pointer; transition: all 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .home-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  }
+  .home-card:nth-child(1)::before { background: var(--accent); }
+  .home-card:nth-child(2)::before { background: var(--accent2); }
+  .home-card:nth-child(3)::before { background: var(--accent3); }
+  .home-card:nth-child(4)::before { background: var(--accent4); }
+  .home-card:nth-child(5)::before { background: #a78bfa; }
+  .home-card:nth-child(6)::before { background: #fb923c; }
+  .home-card:nth-child(7)::before { background: var(--accent); }
+  .home-card:nth-child(8)::before { background: var(--accent2); }
+  .home-card:hover {
+    transform: translateY(-4px);
+    border-color: #3a4060;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+  .home-card .ch-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem; color: var(--text2);
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .home-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; color: var(--text);
+    margin-bottom: 8px; line-height: 1.3;
+  }
+  .home-card p { font-size: 0.82rem; color: var(--text2); line-height: 1.5; }
+  .home-card .concepts-count {
+    margin-top: 14px; font-size: 0.75rem; color: var(--text2);
+    font-family: 'JetBrains Mono', monospace;
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div>
+    <div class="logo">🔬 OrganoChem NEET</div>
+    <div class="subtitle">NEET 2026 · Complete Organic Chemistry</div>
+  </div>
+  <div style="flex:1; max-width:300px;">
+    <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text2);margin-bottom:4px;font-family:'JetBrains Mono',monospace;">
+      <span>Progress</span>
+      <span id="progress-pct">0%</span>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progress-fill"></div>
+    </div>
+  </div>
+  <div class="score-chip" style="white-space:nowrap">
+    ✅ <span id="correct-count">0</span> correct &nbsp;|&nbsp; ❌ <span id="wrong-count">0</span> wrong
+  </div>
+</header>
+
+<div class="main-layout">
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-section">Class XI</div>
+    <div class="sidebar-item active" onclick="showChapter('home')">
+      <span class="num">⌂</span> Overview
+    </div>
+    <div class="sidebar-item" onclick="showChapter('ch1')">
+      <span class="num">Ch 8</span> Basic Principles & Techniques
+    </div>
+    <div class="sidebar-item" onclick="showChapter('ch2')">
+      <span class="num">Ch 9</span> Hydrocarbons
+    </div>
+    <div class="sidebar-section" style="margin-top:12px">Class XII</div>
+    <div class="sidebar-item" onclick="showChapter('ch3')">
+      <span class="num">Ch 6</span> Haloalkanes & Haloarenes
+    </div>
+    <div class="sidebar-item" onclick="showChapter('ch4')">
+      <span class="num">Ch 7</span> Alcohols, Phenols & Ethers
+    </div>
+    <div class="sidebar-item" onclick="showChapter('ch5')">
+      <span class="num">Ch 8</span> Aldehydes, Ketones & Carboxylic Acids
+    </div>
+    <div class="sidebar-item" onclick="showChapter('ch6')">
+      <span class="num">Ch 9</span> Amines
+    </div>
+    <div class="sidebar-item" onclick="showChapter('ch7')">
+      <span class="num">Ch 10</span> Biomolecules
+    </div>
+    <div class="sidebar-item" onclick="showChapter('ch8')">
+      <span class="num">Ch 15</span> Polymers
+    </div>
+  </nav>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <!-- HOME PAGE -->
+    <div class="page active" id="home">
+      <div class="chapter-header">
+        <div class="chapter-tag">NEET 2026 Preparation</div>
+        <div class="chapter-title">Organic Chemistry<br>Master Notes</div>
+        <div class="chapter-desc">Complete concept-to-practice system. Each chapter: Crystal-clear theory → Practice questions → Revealed explanations → Assertion-Reason → Multi-concept drill.</div>
+      </div>
+      <div class="home-grid">
+        <div class="home-card" onclick="showChapter('ch1')">
+          <div class="ch-num">Class XI · Chapter 8</div>
+          <h3>Basic Principles & Techniques</h3>
+          <p>Hybridisation, IUPAC nomenclature, isomerism, reaction mechanisms, inductive/resonance/hyperconjugation effects, purification.</p>
+          <div class="concepts-count">8 concepts · 32 practice Qs · 4 A/R</div>
+        </div>
+        <div class="home-card" onclick="showChapter('ch2')">
+          <div class="ch-num">Class XI · Chapter 9</div>
+          <h3>Hydrocarbons</h3>
+          <p>Alkanes (conformations, free-radical substitution), Alkenes (Markovnikov, electrophilic addition), Alkynes, Aromatic compounds & aromaticity.</p>
+          <div class="concepts-count">8 concepts · 32 practice Qs · 4 A/R</div>
+        </div>
+        <div class="home-card" onclick="showChapter('ch3')">
+          <div class="ch-num">Class XII · Chapter 6</div>
+          <h3>Haloalkanes & Haloarenes</h3>
+          <p>SN1/SN2/E1/E2 mechanisms, Walden inversion, nucleophilic/electrophilic reactions, Grignard reagent, DDT & polyhalogen compounds.</p>
+          <div class="concepts-count">7 concepts · 28 practice Qs · 4 A/R</div>
+        </div>
+        <div class="home-card" onclick="showChapter('ch4')">
+          <div class="ch-num">Class XII · Chapter 7</div>
+          <h3>Alcohols, Phenols & Ethers</h3>
+          <p>Acidity comparison, Lucas test, Williamson synthesis, ether cleavage, phenol reactions (Kolbe, Reimer-Tiemann), dehydration.</p>
+          <div class="concepts-count">7 concepts · 28 practice Qs · 4 A/R</div>
+        </div>
+        <div class="home-card" onclick="showChapter('ch5')">
+          <div class="ch-num">Class XII · Chapter 8</div>
+          <h3>Aldehydes, Ketones & Carboxylic Acids</h3>
+          <p>Nucleophilic addition, Aldol/Cannizzaro, Tollens/Fehling, Hell-Volhard-Zelinsky, esterification & acidity of carboxylic acids.</p>
+          <div class="concepts-count">8 concepts · 32 practice Qs · 4 A/R</div>
+        </div>
+        <div class="home-card" onclick="showChapter('ch6')">
+          <div class="ch-num">Class XII · Chapter 9</div>
+          <h3>Amines</h3>
+          <p>Basicity order, Gabriel synthesis, Hoffmann bromamide, Hinsberg test, diazonium salts & coupling reactions.</p>
+          <div class="concepts-count">6 concepts · 24 practice Qs · 4 A/R</div>
+        </div>
+        <div class="home-card" onclick="showChapter('ch7')">
+          <div class="ch-num">Class XII · Chapter 10</div>
+          <h3>Biomolecules</h3>
+          <p>Carbohydrates (reducing sugars, mutarotation), proteins (peptide bonds, denaturation), nucleic acids, vitamins & enzymes.</p>
+          <div class="concepts-count">6 concepts · 24 practice Qs · 4 A/R</div>
+        </div>
+        <div class="home-card" onclick="showChapter('ch8')">
+          <div class="ch-num">Class XII · Chapter 15</div>
+          <h3>Polymers</h3>
+          <p>Addition vs condensation polymers, copolymers, natural & synthetic rubber, Nylon, Bakelite, biodegradable polymers.</p>
+          <div class="concepts-count">5 concepts · 20 practice Qs · 4 A/R</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================== CHAPTER 1 ======================== -->
+    <div class="page" id="ch1">
+      <div class="chapter-header">
+        <div class="chapter-tag">Class XI · Chapter 8</div>
+        <div class="chapter-title">Organic Chemistry – Basic Principles & Techniques</div>
+        <div class="chapter-desc">Foundation chapter for all of organic chemistry. Master this and every subsequent chapter becomes easier.</div>
+      </div>
+
+      <!-- CONCEPT 1 -->
+      <div class="concept-card">
+        <div class="concept-header">
+          <div class="concept-num">CONCEPT 1</div>
+          <div class="concept-title">Hybridisation of Carbon & Shapes</div>
+        </div>
+        <div class="concept-body">
+          <div class="theory">
+            <h4>sp³ Hybridisation</h4>
+            <p>One 2s + three 2p orbitals combine → 4 equivalent sp³ hybrid orbitals. Bond angle = <em>109.5°</em>. Shape = <em>Tetrahedral</em>. Example: Methane (CH₄), ethane.</p>
+            <h4>sp² Hybridisation</h4>
+            <p>One 2s + two 2p → 3 sp² orbitals + 1 unhybridised p. Bond angle = <em>120°</em>. Shape = <em>Trigonal planar</em>. The unhybridised p forms π bond. Example: Ethene (CH₂=CH₂), benzene.</p>
+            <h4>sp Hybridisation</h4>
+            <p>One 2s + one 2p → 2 sp orbitals + 2 unhybridised p. Bond angle = <em>180°</em>. Shape = <em>Linear</em>. Two π bonds possible. Example: Ethyne (HC≡CH).</p>
+            <div class="formula-box">
+              <span class="label">Bond lengths (shorter = stronger)</span>
+              C–C (sp³): 154 pm &gt; C=C (sp²): 134 pm &gt; C≡C (sp): 120 pm
+            </div>
+            <div class="highlight-box trick">
+              💡 <strong>NEET Trick:</strong> More s-character → shorter bond, stronger bond, more acidic H. sp (50% s) &gt; sp² (33% s) &gt; sp³ (25% s)
+            </div>
+          </div>
+
+          <div class="section-divider"></div>
+
+          <div class="practice-section">
+            <h3><span class="icon">PRACTICE</span> Questions on Hybridisation</h3>
+
+            <div class="question-block" id="q1_1">
+              <div class="question-text"><span class="qnum">Q1.</span> The bond angle in ethyne is:</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q1_1','A','D')"><span class="opt-label">A</span> 109.5°</button>
+                <button class="option-btn" onclick="answer('q1_1','B','D')"><span class="opt-label">B</span> 120°</button>
+                <button class="option-btn" onclick="answer('q1_1','C','D')"><span class="opt-label">C</span> 90°</button>
+                <button class="option-btn" onclick="answer('q1_1','D','D')"><span class="opt-label">D</span> 180°</button>
+              </div>
+              <div class="answer-reveal" id="ans_q1_1">
+                <span class="answer-label">✅ Correct Answer: D</span>
+                <div class="explanation">Ethyne (HC≡CH) has sp hybridised carbons. sp hybridisation gives <strong>linear geometry with bond angle = 180°</strong>. The two unhybridised p orbitals form two π bonds (triple bond = 1σ + 2π).</div>
+              </div>
+            </div>
+
+            <div class="question-block" id="q1_2">
+              <div class="question-text"><span class="qnum">Q2.</span> Which carbon has the highest s-character in its hybrid orbital?</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q1_2','A','C')"><span class="opt-label">A</span> CH₃–CH₃</button>
+                <button class="option-btn" onclick="answer('q1_2','B','C')"><span class="opt-label">B</span> CH₂=CH₂</button>
+                <button class="option-btn" onclick="answer('q1_2','C','C')"><span class="opt-label">C</span> HC≡CH</button>
+                <button class="option-btn" onclick="answer('q1_2','D','C')"><span class="opt-label">D</span> C₆H₆</button>
+              </div>
+              <div class="answer-reveal" id="ans_q1_2">
+                <span class="answer-label">✅ Correct Answer: C</span>
+                <div class="explanation">Ethyne (HC≡CH) has <strong>sp hybridised carbon (50% s-character)</strong>. Benzene/ethene are sp² (33% s), ethane is sp³ (25% s). Higher s-character means the electrons are held closer to nucleus → more acidic C–H bond in terminal alkynes.</div>
+              </div>
+            </div>
+
+            <div class="question-block" id="q1_3">
+              <div class="question-text"><span class="qnum">Q3.</span> In benzene, the C–C bond length is:</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q1_3','A','C')"><span class="opt-label">A</span> 154 pm</button>
+                <button class="option-btn" onclick="answer('q1_3','B','C')"><span class="opt-label">B</span> 134 pm</button>
+                <button class="option-btn" onclick="answer('q1_3','C','C')"><span class="opt-label">C</span> 139 pm</button>
+                <button class="option-btn" onclick="answer('q1_3','D','C')"><span class="opt-label">D</span> 120 pm</button>
+              </div>
+              <div class="answer-reveal" id="ans_q1_3">
+                <span class="answer-label">✅ Correct Answer: C</span>
+                <div class="explanation">Benzene has delocalized electrons. Its C–C bond length (139 pm) is <strong>intermediate between C–C (154 pm) and C=C (134 pm)</strong>. This is due to resonance where all bonds have equal partial double-bond character.</div>
+              </div>
+            </div>
+
+            <div class="question-block" id="q1_4">
+              <div class="question-text"><span class="qnum">Q4.</span> Number of sigma (σ) bonds in CH₂=C=CH₂ (allene):</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q1_4','A','B')"><span class="opt-label">A</span> 3</button>
+                <button class="option-btn" onclick="answer('q1_4','B','B')"><span class="opt-label">B</span> 6</button>
+                <button class="option-btn" onclick="answer('q1_4','C','B')"><span class="opt-label">C</span> 5</button>
+                <button class="option-btn" onclick="answer('q1_4','D','B')"><span class="opt-label">D</span> 4</button>
+              </div>
+              <div class="answer-reveal" id="ans_q1_4">
+                <span class="answer-label">✅ Correct Answer: B</span>
+                <div class="explanation">Allene: H₂C=C=CH₂. Count σ bonds: 4 C–H bonds + 2 C–C bonds = <strong>6 σ bonds</strong>. There are also 2 π bonds (the two double bonds). Each double bond = 1σ + 1π.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ASSERTION-REASON -->
+          <div class="drill-section" style="border-top-color: var(--accent3);">
+            <h3 style="color:var(--accent3)">🔀 Assertion-Reason Questions</h3>
+            <div class="drill-desc">Choose: (A) Both A & R true, R is correct explanation | (B) Both true, R is NOT correct explanation | (C) A true, R false | (D) A false, R true</div>
+
+            <div class="ar-block" id="ar1_1">
+              <div class="ar-label">A/R — 1</div>
+              <div class="ar-statement assertion"><span>A:</span> Terminal alkynes are more acidic than alkenes.</div>
+              <div class="ar-statement reason"><span>R:</span> sp hybridised carbon has more s-character than sp² carbon, holding electrons closer to nucleus, making C–H bond more polar.</div>
+              <div class="ar-options">
+                <button class="option-btn" onclick="answer('ar1_1','A','A')"><span class="opt-label">A</span> Both true, R explains A</button>
+                <button class="option-btn" onclick="answer('ar1_1','B','A')"><span class="opt-label">B</span> Both true, R doesn't explain</button>
+                <button class="option-btn" onclick="answer('ar1_1','C','A')"><span class="opt-label">C</span> A true, R false</button>
+                <button class="option-btn" onclick="answer('ar1_1','D','A')"><span class="opt-label">D</span> A false, R true</button>
+              </div>
+              <div class="answer-reveal" id="ans_ar1_1">
+                <span class="answer-label">✅ Correct: A</span>
+                <div class="explanation">Both assertion and reason are true, and the reason correctly explains the assertion. <strong>sp carbon (50% s) &gt; sp² (33% s) &gt; sp³ (25% s)</strong>. Higher s-character → electrons held closer → H is more easily released as H⁺ → more acidic. Acidity order: alkynes &gt; alkenes &gt; alkanes.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 2 -->
+      <div class="concept-card">
+        <div class="concept-header">
+          <div class="concept-num">CONCEPT 2</div>
+          <div class="concept-title">IUPAC Nomenclature <span class="neet-tag">HIGH PRIORITY</span></div>
+        </div>
+        <div class="concept-body">
+          <div class="theory">
+            <h4>Steps for IUPAC Naming</h4>
+            <ul>
+              <li><strong>Step 1:</strong> Identify longest carbon chain containing principal functional group → <em>parent chain</em></li>
+              <li><strong>Step 2:</strong> Number the chain to give lowest locant to principal group (for multiple bonds, lower number to first double/triple bond)</li>
+              <li><strong>Step 3:</strong> Name substituents as prefixes in alphabetical order (ignore di-, tri- for alphabetization)</li>
+              <li><strong>Step 4:</strong> Final name = prefix + parent + suffix</li>
+            </ul>
+            <div class="formula-box">
+              <span class="label">Priority Order of Functional Groups (for suffix)</span>
+              –COOH &gt; –SO₃H &gt; –CHO &gt; C=O &gt; –OH &gt; –NH₂ &gt; C=C &gt; C≡C
+            </div>
+            <div class="highlight-box important">
+              📌 <strong>Key suffixes:</strong> alkane (-ane), alkene (-ene), alkyne (-yne), alcohol (-ol), aldehyde (-al), ketone (-one), carboxylic acid (-oic acid), amine (-amine)
+            </div>
+            <div class="highlight-box trick">
+              💡 <strong>Trick for NEET:</strong> When a chain has both –OH and C=C, give lowest number to –OH (principal group), not to C=C. E.g., CH₂=CHCH₂OH = prop-2-en-1-ol (not prop-1-en-3-ol).
+            </div>
+
+            <h4 style="margin-top:14px">Common Prefixes & Their Meanings</h4>
+            <table>
+              <tr><th>Prefix</th><th>Carbon Count</th><th>Example</th></tr>
+              <tr><td>Meth-</td><td>1</td><td>Methane, Methanol</td></tr>
+              <tr><td>Eth-</td><td>2</td><td>Ethane, Ethanal</td></tr>
+              <tr><td>Prop-</td><td>3</td><td>Propane, Propan-1-ol</td></tr>
+              <tr><td>But-</td><td>4</td><td>Butane, Butan-2-one</td></tr>
+              <tr><td>Pent-</td><td>5</td><td>Pentane, Pentanal</td></tr>
+              <tr><td>Hex-</td><td>6</td><td>Hexane, Hex-1-ene</td></tr>
+            </table>
+          </div>
+
+          <div class="section-divider"></div>
+
+          <div class="practice-section">
+            <h3><span class="icon">PRACTICE</span> IUPAC Nomenclature Questions</h3>
+
+            <div class="question-block" id="q2_1">
+              <div class="question-text"><span class="qnum">Q1.</span> The IUPAC name of CH₃–CH(OH)–CH₂–COOH is:</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q2_1','A','B')"><span class="opt-label">A</span> 3-hydroxybutanoic acid</button>
+                <button class="option-btn" onclick="answer('q2_1','B','B')"><span class="opt-label">B</span> 3-hydroxybutanoic acid</button>
+                <button class="option-btn" onclick="answer('q2_1','C','B')"><span class="opt-label">C</span> 2-methylmalonaldehyde</button>
+                <button class="option-btn" onclick="answer('q2_1','D','B')"><span class="opt-label">D</span> β-hydroxybutyric acid</button>
+              </div>
+              <div class="answer-reveal" id="ans_q2_1">
+                <span class="answer-label">✅ Correct: A/B</span>
+                <div class="explanation">The compound is CH₃–CH(OH)–CH₂–COOH. Parent chain: 4 carbons. Principal group: –COOH (C1). –OH is at C3. Name: <strong>3-hydroxybutanoic acid</strong>. β-hydroxybutyric acid is the common name.</div>
+              </div>
+            </div>
+
+            <div class="question-block" id="q2_2">
+              <div class="question-text"><span class="qnum">Q2.</span> IUPAC name of (CH₃)₂CHCH₂CHO is:</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q2_2','A','A')"><span class="opt-label">A</span> 3-methylbutanal</button>
+                <button class="option-btn" onclick="answer('q2_2','B','A')"><span class="opt-label">B</span> 2-methylbutanal</button>
+                <button class="option-btn" onclick="answer('q2_2','C','A')"><span class="opt-label">C</span> isopentanal</button>
+                <button class="option-btn" onclick="answer('q2_2','D','A')"><span class="opt-label">D</span> 2-methylpropanal</button>
+              </div>
+              <div class="answer-reveal" id="ans_q2_2">
+                <span class="answer-label">✅ Correct: A</span>
+                <div class="explanation">Structure: (CH₃)₂CH–CH₂–CHO. Longest chain containing –CHO: 4 carbons (C1=CHO, C2=CH₂, C3=CH with branch, C4=CH₃). Methyl branch at C3. Name: <strong>3-methylbutanal</strong>.</div>
+              </div>
+            </div>
+
+            <div class="question-block" id="q2_3">
+              <div class="question-text"><span class="qnum">Q3.</span> Which of the following is NOT correctly named?</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q2_3','A','D')"><span class="opt-label">A</span> CH₃CH₂OH = Ethanol</button>
+                <button class="option-btn" onclick="answer('q2_3','B','D')"><span class="opt-label">B</span> HCHO = Methanal</button>
+                <button class="option-btn" onclick="answer('q2_3','C','D')"><span class="opt-label">C</span> CH₃COCH₃ = Propan-2-one</button>
+                <button class="option-btn" onclick="answer('q2_3','D','D')"><span class="opt-label">D</span> CH₃CH₂CH₂Cl = 1-chloropropane (correct is 3-chloropropane)</button>
+              </div>
+              <div class="answer-reveal" id="ans_q2_3">
+                <span class="answer-label">✅ Correct: D</span>
+                <div class="explanation">CH₃CH₂CH₂Cl = <strong>1-chloropropane</strong> (not 3-chloropropane). We number from the end closest to the substituent. C1 should be the carbon with Cl. A, B, C are all correctly named.</div>
+              </div>
+            </div>
+
+            <div class="question-block" id="q2_4">
+              <div class="question-text"><span class="qnum">Q4.</span> IUPAC name of CH₃–C(CH₃)=CH–CH₂OH is:</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q2_4','A','A')"><span class="opt-label">A</span> 3-methylbut-3-en-1-ol</button>
+                <button class="option-btn" onclick="answer('q2_4','B','A')"><span class="opt-label">B</span> 2-methylbut-2-en-4-ol</button>
+                <button class="option-btn" onclick="answer('q2_4','C','A')"><span class="opt-label">C</span> 2-methylbut-1-en-1-ol</button>
+                <button class="option-btn" onclick="answer('q2_4','D','A')"><span class="opt-label">D</span> 3-methylbuten-1-ol</button>
+              </div>
+              <div class="answer-reveal" id="ans_q2_4">
+                <span class="answer-label">✅ Correct: A</span>
+                <div class="explanation">Number from –OH end: C1=CH₂OH, C2=CH, C3=C(CH₃)=, C4=CH₃. –OH at C1, C=C between C3 and C4. Methyl at C3. Wait — re-check: longest chain 4C, –OH group gets lowest locant. Name: <strong>3-methylbut-3-en-1-ol</strong>. The –OH is principal group at position 1.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 3 -->
+      <div class="concept-card">
+        <div class="concept-header">
+          <div class="concept-num">CONCEPT 3</div>
+          <div class="concept-title">Electronic Effects: Inductive, Resonance, Hyperconjugation <span class="neet-tag">MOST ASKED</span></div>
+        </div>
+        <div class="concept-body">
+          <div class="theory">
+            <h4>1. Inductive Effect (–I and +I)</h4>
+            <p><strong>–I effect (electron-withdrawing):</strong> –F &gt; –Cl &gt; –Br &gt; –I &gt; –OR &gt; –OH &gt; –C≡N &gt; –NO₂. Decreases electron density on carbon. Stabilises <em>carbanions</em>. Increases acid strength.</p>
+            <p><strong>+I effect (electron-donating):</strong> Alkyl groups like –CH₃ &gt; –C₂H₅ &gt; –C₃H₇. Increases electron density. Stabilises <em>carbocations</em>.</p>
+
+            <h4>2. Resonance Effect (Mesomeric Effect)</h4>
+            <p><strong>+M effect:</strong> Groups that donate electrons to ring by resonance: –OH, –OR, –NH₂, –NHR. Activate the ring, ortho-para directing.</p>
+            <p><strong>–M effect:</strong> Groups that withdraw electrons by resonance: –NO₂, –CHO, –COOH, –C≡N. Deactivate ring, meta directing.</p>
+
+            <h4>3. Hyperconjugation (No-Bond Resonance)</h4>
+            <p>σ electrons of C–H bond adjacent to π bond or carbocation can conjugate with empty p orbital. More α-H → more hyperconjugative structures → more stable carbocation.</p>
+            <div class="formula-box">
+              <span class="label">Carbocation Stability (via hyperconjugation + induction)</span>
+              3° &gt; 2° &gt; 1° &gt; CH₃⁺
+              (CH₃)₃C⁺ has 9 α-H, (CH₃)₂CH⁺ has 6, CH₃CH₂⁺ has 3
+            </div>
+            <div class="highlight-box trick">
+              💡 <strong>NEET Trick:</strong> For acid strength of carboxylic acids — more –I groups near –COOH = stronger acid. For base strength of amines — more +I groups = stronger base (but check steric factors in aq. solution).
+            </div>
+          </div>
+          <div class="section-divider"></div>
+          <div class="practice-section">
+            <h3><span class="icon">PRACTICE</span> Electronic Effects</h3>
+            <div class="question-block" id="q3_1">
+              <div class="question-text"><span class="qnum">Q1.</span> Which carbocation is most stable?</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q3_1','A','D')"><span class="opt-label">A</span> CH₃⁺</button>
+                <button class="option-btn" onclick="answer('q3_1','B','D')"><span class="opt-label">B</span> CH₃CH₂⁺</button>
+                <button class="option-btn" onclick="answer('q3_1','C','D')"><span class="opt-label">C</span> (CH₃)₂CH⁺</button>
+                <button class="option-btn" onclick="answer('q3_1','D','D')"><span class="opt-label">D</span> (CH₃)₃C⁺</button>
+              </div>
+              <div class="answer-reveal" id="ans_q3_1">
+                <span class="answer-label">✅ Correct: D</span>
+                <div class="explanation"><strong>(CH₃)₃C⁺ (tertiary carbocation)</strong> is most stable. Three methyl groups donate electrons via +I effect AND hyperconjugation (9 α-H atoms). Greater hyperconjugative structures = greater delocalization = greater stability.</div>
+              </div>
+            </div>
+            <div class="question-block" id="q3_2">
+              <div class="question-text"><span class="qnum">Q2.</span> Arrange in increasing acid strength: ClCH₂COOH, Cl₂CHCOOH, Cl₃CCOOH, CH₃COOH</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q3_2','A','D')"><span class="opt-label">A</span> CH₃COOH &lt; Cl₃CCOOH &lt; Cl₂CHCOOH &lt; ClCH₂COOH</button>
+                <button class="option-btn" onclick="answer('q3_2','B','D')"><span class="opt-label">B</span> Cl₃CCOOH &lt; Cl₂CHCOOH &lt; ClCH₂COOH &lt; CH₃COOH</button>
+                <button class="option-btn" onclick="answer('q3_2','C','D')"><span class="opt-label">C</span> CH₃COOH &lt; ClCH₂COOH &lt; Cl₃CCOOH &lt; Cl₂CHCOOH</button>
+                <button class="option-btn" onclick="answer('q3_2','D','D')"><span class="opt-label">D</span> CH₃COOH &lt; ClCH₂COOH &lt; Cl₂CHCOOH &lt; Cl₃CCOOH</button>
+              </div>
+              <div class="answer-reveal" id="ans_q3_2">
+                <span class="answer-label">✅ Correct: D</span>
+                <div class="explanation">More Cl atoms → more –I effect → more stabilisation of carboxylate anion (COO⁻) → easier to release H⁺ → stronger acid. Order: <strong>CH₃COOH &lt; ClCH₂COOH &lt; Cl₂CHCOOH &lt; Cl₃CCOOH</strong>. pKa values: 4.74 &gt; 2.86 &gt; 1.48 &gt; 0.65.</div>
+              </div>
+            </div>
+            <div class="question-block" id="q3_3">
+              <div class="question-text"><span class="qnum">Q3.</span> –NO₂ group in nitrobenzene is meta-directing because:</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q3_3','A','C')"><span class="opt-label">A</span> It has +I effect</button>
+                <button class="option-btn" onclick="answer('q3_3','B','C')"><span class="opt-label">B</span> It activates the ring</button>
+                <button class="option-btn" onclick="answer('q3_3','C','C')"><span class="opt-label">C</span> It has –M effect, withdrawing electrons from ortho/para positions</button>
+                <button class="option-btn" onclick="answer('q3_3','D','C')"><span class="opt-label">D</span> It increases electron density at meta position</button>
+              </div>
+              <div class="answer-reveal" id="ans_q3_3">
+                <span class="answer-label">✅ Correct: C</span>
+                <div class="explanation">–NO₂ has strong –M (–I also). It withdraws electrons from the ring, especially from ortho and para positions (resonance makes these positions electron-deficient). Electrophile (E⁺) avoids these positions and attacks <strong>meta position</strong> where electron density is comparatively higher.</div>
+              </div>
+            </div>
+            <div class="question-block" id="q3_4">
+              <div class="question-text"><span class="qnum">Q4.</span> The hyperconjugation in propene involves:</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q3_4','A','B')"><span class="opt-label">A</span> Lone pair donation from O</button>
+                <button class="option-btn" onclick="answer('q3_4','B','B')"><span class="opt-label">B</span> σ C–H electrons of CH₃ conjugating with π bond</button>
+                <button class="option-btn" onclick="answer('q3_4','C','B')"><span class="opt-label">C</span> π–π conjugation</button>
+                <button class="option-btn" onclick="answer('q3_4','D','B')"><span class="opt-label">D</span> Electromeric effect</button>
+              </div>
+              <div class="answer-reveal" id="ans_q3_4">
+                <span class="answer-label">✅ Correct: B</span>
+                <div class="explanation">In propene (CH₃–CH=CH₂), the σ C–H bonds of the methyl group (α-carbons) conjugate with the π bond. This is called hyperconjugation or <strong>"no bond resonance"</strong>. It involves 3 C–H bonds → 3 hyperconjugative structures → stabilises the alkene. More α-H = more stable alkene.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- AR Section 2 -->
+          <div class="drill-section" style="border-top-color:var(--accent3);">
+            <h3 style="color:var(--accent3)">🔀 Assertion-Reason</h3>
+            <div class="drill-desc">Choose correct option: (A) Both true, R explains A | (B) Both true, R doesn't explain | (C) A true R false | (D) A false R true</div>
+            <div class="ar-block" id="ar3_1">
+              <div class="ar-label">A/R — Electronic Effects</div>
+              <div class="ar-statement assertion"><span>A:</span> Chloroacetic acid is a stronger acid than acetic acid.</div>
+              <div class="ar-statement reason"><span>R:</span> Cl has –I effect which destabilises the carboxylate anion.</div>
+              <div class="ar-options">
+                <button class="option-btn" onclick="answer('ar3_1','A','C')"><span class="opt-label">A</span> Both true, R explains A</button>
+                <button class="option-btn" onclick="answer('ar3_1','B','C')"><span class="opt-label">B</span> Both true, R doesn't explain</button>
+                <button class="option-btn" onclick="answer('ar3_1','C','C')"><span class="opt-label">C</span> A true, R false</button>
+                <button class="option-btn" onclick="answer('ar3_1','D','C')"><span class="opt-label">D</span> A false, R true</button>
+              </div>
+              <div class="answer-reveal" id="ans_ar3_1">
+                <span class="answer-label">✅ Correct: C</span>
+                <div class="explanation">Assertion is TRUE (ClCH₂COOH is stronger acid). Reason is FALSE. Cl has –I effect which <strong>STABILISES</strong> the carboxylate anion (ClCH₂COO⁻) by dispersing its negative charge. This makes it easier to form the anion → stronger acid. The reason stated the opposite.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MULTI-CONCEPT DRILL -->
+      <div class="drill-section">
+        <h3>🎯 Multi-Concept Mastery Drill — Chapter 8</h3>
+        <div class="drill-desc">These questions combine multiple concepts from this chapter. Attempt before revealing answers.</div>
+
+        <div class="question-block" id="mc1_1">
+          <div class="question-text"><span class="qnum">MC1.</span> Which of the following has the highest boiling point? <span class="neet-tag">NEET 2019</span></div>
+          <div class="options">
+            <button class="option-btn" onclick="answer('mc1_1','A','B')"><span class="opt-label">A</span> n-butane</button>
+            <button class="option-btn" onclick="answer('mc1_1','B','B')"><span class="opt-label">B</span> n-pentane</button>
+            <button class="option-btn" onclick="answer('mc1_1','C','B')"><span class="opt-label">C</span> 2-methylbutane</button>
+            <button class="option-btn" onclick="answer('mc1_1','D','B')"><span class="opt-label">D</span> 2,2-dimethylpropane</button>
+          </div>
+          <div class="answer-reveal" id="ans_mc1_1">
+            <span class="answer-label">✅ Correct: B</span>
+            <div class="explanation"><strong>n-pentane (36.1°C)</strong> has the highest BP. Among isomers, branching decreases surface area → decreases van der Waals forces → decreases BP. n-pentane (straight chain) has max surface area. 2,2-dimethylpropane (neopentane) is most branched → lowest BP (9.5°C). Molecular mass also matters — pentane (MW 72) &gt; butane (MW 58).</div>
+          </div>
+        </div>
+
+        <div class="question-block" id="mc1_2">
+          <div class="question-text"><span class="qnum">MC2.</span> In the compound CH₂=CH–CHO, the carbon of –CHO is:</div>
+          <div class="options">
+            <button class="option-btn" onclick="answer('mc1_2','A','B')"><span class="opt-label">A</span> sp³ hybridised</button>
+            <button class="option-btn" onclick="answer('mc1_2','B','B')"><span class="opt-label">B</span> sp² hybridised</button>
+            <button class="option-btn" onclick="answer('mc1_2','C','B')"><span class="opt-label">C</span> sp hybridised</button>
+            <button class="option-btn" onclick="answer('mc1_2','D','B')"><span class="opt-label">D</span> sp³d hybridised</button>
+          </div>
+          <div class="answer-reveal" id="ans_mc1_2">
+            <span class="answer-label">✅ Correct: B</span>
+            <div class="explanation">The C of –CHO forms a C=O double bond. A carbon forming a double bond is <strong>sp² hybridised</strong> (120° angles, trigonal planar). The molecule has conjugation: CH₂=CH–CHO where all three carbons are sp².</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="showChapter('home')">← Back to Overview</button>
+        <button class="btn btn-primary" onclick="showChapter('ch2')">Next: Hydrocarbons →</button>
+      </div>
+    </div>
+
+    <!-- ======================== CHAPTER 2 ======================== -->
+    <div class="page" id="ch2">
+      <div class="chapter-header">
+        <div class="chapter-tag">Class XI · Chapter 9</div>
+        <div class="chapter-title">Hydrocarbons</div>
+        <div class="chapter-desc">Alkanes, Alkenes, Alkynes & Aromatic compounds. Reactions, mechanisms and properties.</div>
+      </div>
+
+      <div class="concept-card">
+        <div class="concept-header">
+          <div class="concept-num">CONCEPT 1</div>
+          <div class="concept-title">Alkanes — Conformations & Free Radical Substitution</div>
+        </div>
+        <div class="concept-body">
+          <div class="theory">
+            <h4>Conformations of Ethane</h4>
+            <p>Rotation around C–C σ bond gives different spatial arrangements called <em>conformations</em>. Two extreme forms:</p>
+            <ul>
+              <li><strong>Staggered conformation:</strong> H atoms on adjacent carbons are 60° apart. <em>More stable</em> (lower torsional strain). Dihedral angle = 60°.</li>
+              <li><strong>Eclipsed conformation:</strong> H atoms are directly in front of each other. Less stable (higher torsional strain). Dihedral angle = 0°.</li>
+            </ul>
+            <div class="highlight-box trick">
+              💡 Staggered &gt; Eclipsed in stability. For butane: anti &gt; gauche (staggered forms) &gt; partial eclipsed &gt; fully eclipsed.
+            </div>
+
+            <h4>Free Radical Halogenation of Alkanes</h4>
+            <p>Reaction: CH₄ + Cl₂ → CH₃Cl + HCl (in presence of UV light / heat)</p>
+            <div class="formula-box">
+              <span class="label">Mechanism (3 steps)</span>
+              1. INITIATION: Cl₂ → 2Cl• (homolytic cleavage by hν)
+              2. PROPAGATION: Cl• + CH₄ → CH₃• + HCl
+                              CH₃• + Cl₂ → CH₃Cl + Cl•
+              3. TERMINATION: Cl•+Cl• → Cl₂, CH₃•+Cl• → CH₃Cl, etc.
+            </div>
+            <div class="highlight-box important">
+              📌 <strong>Reactivity of halogens toward alkanes:</strong> F₂ &gt; Cl₂ &gt; Br₂ &gt; I₂. But selectivity is opposite: I₂ &gt; Br₂ &gt; Cl₂ &gt; F₂. Br₂ is more selective (only attacks 3° &gt; 2° &gt; 1° C) while Cl₂ is less selective.
+            </div>
+          </div>
+          <div class="section-divider"></div>
+          <div class="practice-section">
+            <h3><span class="icon">PRACTICE</span> Alkane Questions</h3>
+            <div class="question-block" id="q4_1">
+              <div class="question-text"><span class="qnum">Q1.</span> Which conformation of ethane is most stable?</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q4_1','A','B')"><span class="opt-label">A</span> Eclipsed</button>
+                <button class="option-btn" onclick="answer('q4_1','B','B')"><span class="opt-label">B</span> Staggered</button>
+                <button class="option-btn" onclick="answer('q4_1','C','B')"><span class="opt-label">C</span> Gauche</button>
+                <button class="option-btn" onclick="answer('q4_1','D','B')"><span class="opt-label">D</span> Anti</button>
+              </div>
+              <div class="answer-reveal" id="ans_q4_1">
+                <span class="answer-label">✅ Correct: B</span>
+                <div class="explanation">In ethane specifically, <strong>staggered conformation</strong> is the most stable because H atoms on adjacent carbons are maximally apart (60° dihedral angles), minimising torsional strain. In butane, the anti staggered form (180° dihedral) is most stable.</div>
+              </div>
+            </div>
+            <div class="question-block" id="q4_2">
+              <div class="question-text"><span class="qnum">Q2.</span> The initiation step in free radical chlorination involves:</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q4_2','A','C')"><span class="opt-label">A</span> Heterolytic cleavage of Cl₂</button>
+                <button class="option-btn" onclick="answer('q4_2','B','C')"><span class="opt-label">B</span> Formation of carbocation</button>
+                <button class="option-btn" onclick="answer('q4_2','C','C')"><span class="opt-label">C</span> Homolytic cleavage of Cl₂ by UV light</button>
+                <button class="option-btn" onclick="answer('q4_2','D','C')"><span class="opt-label">D</span> Formation of carbanion</button>
+              </div>
+              <div class="answer-reveal" id="ans_q4_2">
+                <span class="answer-label">✅ Correct: C</span>
+                <div class="explanation"><strong>Homolytic cleavage</strong> of Cl–Cl bond by UV light (hν): Cl₂ → Cl• + Cl• (each atom gets one electron). This produces two chlorine free radicals. This is initiation. Compare with heterolytic cleavage which gives Cl⁺ and Cl⁻ (ions, not radicals).</div>
+              </div>
+            </div>
+            <div class="question-block" id="q4_3">
+              <div class="question-text"><span class="qnum">Q3.</span> Monochlorination of 2-methylpropane gives predominantly:</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q4_3','A','A')"><span class="opt-label">A</span> 2-chloro-2-methylpropane</button>
+                <button class="option-btn" onclick="answer('q4_3','B','A')"><span class="opt-label">B</span> 1-chloro-2-methylpropane</button>
+                <button class="option-btn" onclick="answer('q4_3','C','A')"><span class="opt-label">C</span> Equal mixture</button>
+                <button class="option-btn" onclick="answer('q4_3','D','A')"><span class="opt-label">D</span> 2-chloromethylpropane</button>
+              </div>
+              <div class="answer-reveal" id="ans_q4_3">
+                <span class="answer-label">✅ Correct: A</span>
+                <div class="explanation">2-methylpropane: (CH₃)₃CH. Tertiary C–H bonds are weaker and more reactive toward free radicals. However, there is only <strong>1 tertiary H</strong> vs 9 primary H. With Cl₂ (less selective): primary H contribution = 9×1 = 9 units, tertiary H = 1×5 = 5 units (reactivity ratio ~5:1). Major product: <strong>2-chloro-2-methylpropane</strong> from tertiary attack.</div>
+              </div>
+            </div>
+            <div class="question-block" id="q4_4">
+              <div class="question-text"><span class="qnum">Q4.</span> Which halogenation of methane is most vigorous/explosive?</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q4_4','A','A')"><span class="opt-label">A</span> With F₂</button>
+                <button class="option-btn" onclick="answer('q4_4','B','A')"><span class="opt-label">B</span> With Cl₂</button>
+                <button class="option-btn" onclick="answer('q4_4','C','A')"><span class="opt-label">C</span> With Br₂</button>
+                <button class="option-btn" onclick="answer('q4_4','D','A')"><span class="opt-label">D</span> With I₂</button>
+              </div>
+              <div class="answer-reveal" id="ans_q4_4">
+                <span class="answer-label">✅ Correct: A</span>
+                <div class="explanation"><strong>F₂ reacts explosively</strong> with methane even in the dark. Reactivity: F₂ &gt; Cl₂ &gt; Br₂ &gt; I₂. I₂ barely reacts (endothermic reaction). F₂ is so reactive because F–F bond energy is very low (158 kJ/mol) and the reaction is highly exothermic.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="concept-card">
+        <div class="concept-header">
+          <div class="concept-num">CONCEPT 2</div>
+          <div class="concept-title">Alkenes — Addition Reactions & Markovnikov's Rule <span class="neet-tag">MOST ASKED</span></div>
+        </div>
+        <div class="concept-body">
+          <div class="theory">
+            <h4>Markovnikov's Rule</h4>
+            <p>When HX adds to an unsymmetrical alkene, the <em>H goes to the carbon with more hydrogens</em> (the proton attaches to the carbon that already has more H atoms). Equivalently: the <em>more stable carbocation</em> forms as the intermediate.</p>
+            <div class="formula-box">
+              <span class="label">Example: HBr + propene</span>
+              CH₃–CH=CH₂ + HBr → CH₃–CHBr–CH₃ (major, Markovnikov)
+                                   (NOT CH₃–CH₂–CH₂Br, anti-Markovnikov)
+            </div>
+            <h4>Anti-Markovnikov Addition (Peroxide Effect / Kharasch Effect)</h4>
+            <p>In presence of peroxides (ROOR), HBr adds via <em>free radical mechanism</em>. Bromine radical (less stable free radical = less substituted carbon) gives anti-Markovnikov product. <em>Only HBr shows this</em> — HCl and HI do NOT show peroxide effect.</p>
+            <div class="highlight-box warning">
+              ⚠️ <strong>Common Mistake:</strong> Peroxide effect only for HBr! HCl and HI do NOT give anti-Markovnikov product with peroxides.
+            </div>
+            <h4>Other Important Alkene Reactions</h4>
+            <ul>
+              <li><strong>Ozonolysis (O₃/Zn+H₂O):</strong> Breaks C=C → aldehydes/ketones. Oxidative workup (H₂O₂) → carboxylic acids.</li>
+              <li><strong>Hydroboration-Oxidation (B₂H₆/H₂O₂/NaOH):</strong> Anti-Markovnikov addition of water. syn addition. Product: anti-Markovnikov alcohol.</li>
+              <li><strong>Hydroxylation (OsO₄ or KMnO₄ dilute cold):</strong> syn addition of –OH groups (cis-diol).</li>
+            </ul>
+          </div>
+          <div class="section-divider"></div>
+          <div class="practice-section">
+            <h3><span class="icon">PRACTICE</span> Alkene Reactions</h3>
+            <div class="question-block" id="q5_1">
+              <div class="question-text"><span class="qnum">Q1.</span> What is the major product of addition of HBr to 2-methylbut-2-ene?</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q5_1','A','A')"><span class="opt-label">A</span> 2-bromo-2-methylbutane</button>
+                <button class="option-btn" onclick="answer('q5_1','B','A')"><span class="opt-label">B</span> 2-bromo-3-methylbutane</button>
+                <button class="option-btn" onclick="answer('q5_1','C','A')"><span class="opt-label">C</span> 3-bromo-2-methylbutane</button>
+                <button class="option-btn" onclick="answer('q5_1','D','A')"><span class="opt-label">D</span> 1-bromo-2-methylbutane</button>
+              </div>
+              <div class="answer-reveal" id="ans_q5_1">
+                <span class="answer-label">✅ Correct: A</span>
+                <div class="explanation">2-methylbut-2-ene: CH₃–C(CH₃)=CH–CH₃. HBr adds: H⁺ to C3 (less substituted), giving 3° carbocation at C2: CH₃–C⁺(CH₃)–CH₂–CH₃. Br⁻ attacks C2: <strong>2-bromo-2-methylbutane</strong>. The 3° carbocation is more stable than 2° (which would form if H went to C2).</div>
+              </div>
+            </div>
+            <div class="question-block" id="q5_2">
+              <div class="question-text"><span class="qnum">Q2.</span> Which reagent converts alkene to anti-Markovnikov alcohol?</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q5_2','A','C')"><span class="opt-label">A</span> H₂O/H⁺</button>
+                <button class="option-btn" onclick="answer('q5_2','B','C')"><span class="opt-label">B</span> H₂SO₄/H₂O</button>
+                <button class="option-btn" onclick="answer('q5_2','C','C')"><span class="opt-label">C</span> B₂H₆ then H₂O₂/NaOH</button>
+                <button class="option-btn" onclick="answer('q5_2','D','C')"><span class="opt-label">D</span> HBr/peroxide then NaOH</button>
+              </div>
+              <div class="answer-reveal" id="ans_q5_2">
+                <span class="answer-label">✅ Correct: C</span>
+                <div class="explanation"><strong>Hydroboration-oxidation (B₂H₆ then H₂O₂/NaOH)</strong> gives anti-Markovnikov, syn addition of –OH. The boron attaches to the less substituted (less hindered) carbon. Oxidation replaces B with –OH. Overall: water adds in anti-Markovnikov fashion with syn stereochemistry.</div>
+              </div>
+            </div>
+            <div class="question-block" id="q5_3">
+              <div class="question-text"><span class="qnum">Q3.</span> Ozonolysis of 2-butene followed by Zn/H₂O gives:</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q5_3','A','B')"><span class="opt-label">A</span> Butanal</button>
+                <button class="option-btn" onclick="answer('q5_3','B','B')"><span class="opt-label">B</span> 2 molecules of ethanal</button>
+                <button class="option-btn" onclick="answer('q5_3','C','B')"><span class="opt-label">C</span> Ethanoic acid</button>
+                <button class="option-btn" onclick="answer('q5_3','D','B')"><span class="opt-label">D</span> Propanone + methanal</button>
+              </div>
+              <div class="answer-reveal" id="ans_q5_3">
+                <span class="answer-label">✅ Correct: B</span>
+                <div class="explanation">2-butene: CH₃–CH=CH–CH₃. Ozonolysis breaks C=C bond. Each carbon of the double bond forms a carbonyl group (C=O). Both carbons have –CH₃ and –H: both form CH₃CHO = <strong>2 molecules of ethanal (acetaldehyde)</strong>. Remember: reductive workup (Zn/H₂O) gives aldehydes/ketones; oxidative workup (H₂O₂) gives carboxylic acids from aldehydes.</div>
+              </div>
+            </div>
+            <div class="question-block" id="q5_4">
+              <div class="question-text"><span class="qnum">Q4.</span> Which of these does NOT show peroxide effect?</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q5_4','A','C')"><span class="opt-label">A</span> HBr</button>
+                <button class="option-btn" onclick="answer('q5_4','B','C')"><span class="opt-label">B</span> HBr in CCl₄</button>
+                <button class="option-btn" onclick="answer('q5_4','C','C')"><span class="opt-label">C</span> HCl</button>
+                <button class="option-btn" onclick="answer('q5_4','D','C')"><span class="opt-label">D</span> HBr with ROOR</button>
+              </div>
+              <div class="answer-reveal" id="ans_q5_4">
+                <span class="answer-label">✅ Correct: C</span>
+                <div class="explanation"><strong>HCl does NOT show peroxide effect.</strong> Reason: Cl• radical is very reactive (high energy) and attacks rapidly at the more substituted carbon anyway. HI also doesn't show it because I–I bond energy is high (Br–Br has the right energy for anti-Markovnikov radical chain). Only <strong>HBr</strong> shows peroxide (anti-Markovnikov) effect.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="drill-section" style="border-top-color:var(--accent3)">
+            <h3 style="color:var(--accent3)">🔀 Assertion-Reason — Alkenes</h3>
+            <div class="drill-desc">(A) Both true, R explains | (B) Both true, R doesn't explain | (C) A true R false | (D) A false R true</div>
+            <div class="ar-block" id="ar5_1">
+              <div class="ar-label">A/R — Markovnikov's Rule</div>
+              <div class="ar-statement assertion"><span>A:</span> Addition of HBr to propene in the presence of peroxide gives 1-bromopropane.</div>
+              <div class="ar-statement reason"><span>R:</span> Peroxides initiate free radical mechanism in which Br• adds to the less hindered carbon.</div>
+              <div class="ar-options">
+                <button class="option-btn" onclick="answer('ar5_1','A','A')"><span class="opt-label">A</span> Both true, R explains A</button>
+                <button class="option-btn" onclick="answer('ar5_1','B','A')"><span class="opt-label">B</span> Both true, not related</button>
+                <button class="option-btn" onclick="answer('ar5_1','C','A')"><span class="opt-label">C</span> A true, R false</button>
+                <button class="option-btn" onclick="answer('ar5_1','D','A')"><span class="opt-label">D</span> A false, R true</button>
+              </div>
+              <div class="answer-reveal" id="ans_ar5_1">
+                <span class="answer-label">✅ Correct: A</span>
+                <div class="explanation">Both are true and R correctly explains A. In peroxide mechanism: ROOR → RO• → RO• + HBr → Br• + ROH. Br• adds to <strong>less substituted</strong> carbon (terminal CH₂) forming the more stable 2° radical at C2, then H is abstracted from HBr. Final product: CH₃CH₂CH₂Br = 1-bromopropane (anti-Markovnikov).</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="concept-card">
+        <div class="concept-header">
+          <div class="concept-num">CONCEPT 3</div>
+          <div class="concept-title">Aromatic Hydrocarbons — Benzene, Aromaticity & EAS <span class="neet-tag">HIGH PRIORITY</span></div>
+        </div>
+        <div class="concept-body">
+          <div class="theory">
+            <h4>Hückel's Rule of Aromaticity</h4>
+            <p>A compound is aromatic if it is: <em>(i) cyclic, (ii) planar, (iii) completely conjugated, (iv) has (4n+2)π electrons</em> (n = 0, 1, 2, 3...).</p>
+            <div class="formula-box">
+              <span class="label">Examples of aromatic compounds</span>
+              Benzene: 6π (n=1) ✓ | Naphthalene: 10π (n=2) ✓
+              Cyclopentadienyl anion: 6π ✓ | Cycloheptatrienyl cation: 6π ✓
+              Cyclobutadiene: 4π (anti-aromatic) ✗ | Cycloheptatrienyl anion: 8π ✗
+            </div>
+            <h4>Electrophilic Aromatic Substitution (EAS)</h4>
+            <p><strong>Mechanism:</strong> Electrophile (E⁺) attacks benzene → arenium ion (σ complex/Wheland intermediate) → proton loss → aromatic product restored.</p>
+            <h4>Direction of Substitution</h4>
+            <table>
+              <tr><th>Group Type</th><th>Examples</th><th>Effect on Ring</th><th>Direction</th></tr>
+              <tr><td>+M / +I</td><td>–OH, –NH₂, –OR, –CH₃</td><td>Activating</td><td>ortho, para</td></tr>
+              <tr><td>–M / –I</td><td>–NO₂, –CHO, –COOH, –CN</td><td>Deactivating</td><td>meta</td></tr>
+              <tr><td>Halogens</td><td>–F, –Cl, –Br, –I</td><td>Deactivating (–I) but o/p directing (+M)</td><td>ortho, para</td></tr>
+            </table>
+            <div class="highlight-box trick">
+              💡 <strong>NEET Trick:</strong> Halogens are DEACTIVATING but ORTHO-PARA DIRECTING. This is a common MCQ trap. They withdraw electrons by –I (deactivating) but donate electrons by resonance (+M) to ortho/para positions, directing there.
+            </div>
+          </div>
+          <div class="section-divider"></div>
+          <div class="practice-section">
+            <h3><span class="icon">PRACTICE</span> Aromaticity & EAS</h3>
+            <div class="question-block" id="q6_1">
+              <div class="question-text"><span class="qnum">Q1.</span> Cyclopentadienyl anion (C₅H₅⁻) is aromatic because:</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q6_1','A','B')"><span class="opt-label">A</span> It has 4π electrons</button>
+                <button class="option-btn" onclick="answer('q6_1','B','B')"><span class="opt-label">B</span> It has 6π electrons satisfying (4n+2) rule with n=1</button>
+                <button class="option-btn" onclick="answer('q6_1','C','B')"><span class="opt-label">C</span> It has a negative charge</button>
+                <button class="option-btn" onclick="answer('q6_1','D','B')"><span class="opt-label">D</span> It is a 5-membered ring</button>
+              </div>
+              <div class="answer-reveal" id="ans_q6_1">
+                <span class="answer-label">✅ Correct: B</span>
+                <div class="explanation">C₅H₅⁻ has a cyclopentadienyl ring with 2 double bonds (4π) + lone pair from C⁻ (2π) = <strong>6π electrons</strong>. By Hückel's rule: (4n+2) = 6 when n=1. It is cyclic, planar, and fully conjugated. Hence aromatic. Cyclopentadienyl radical (5π) and cation (4π) are NOT aromatic.</div>
+              </div>
+            </div>
+            <div class="question-block" id="q6_2">
+              <div class="question-text"><span class="qnum">Q2.</span> Nitration of chlorobenzene gives predominantly:</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q6_2','A','C')"><span class="opt-label">A</span> m-nitrochlorobenzene</button>
+                <button class="option-btn" onclick="answer('q6_2','B','C')"><span class="opt-label">B</span> Only p-nitrochlorobenzene</button>
+                <button class="option-btn" onclick="answer('q6_2','C','C')"><span class="opt-label">C</span> o- and p-nitrochlorobenzene</button>
+                <button class="option-btn" onclick="answer('q6_2','D','C')"><span class="opt-label">D</span> Trinitrotoluene</button>
+              </div>
+              <div class="answer-reveal" id="ans_q6_2">
+                <span class="answer-label">✅ Correct: C</span>
+                <div class="explanation">Cl is ortho-para directing (despite being deactivating). Chlorobenzene gives mainly <strong>o-nitrochlorobenzene and p-nitrochlorobenzene</strong>, with para slightly preferred (less steric hindrance). Meta product is minor.</div>
+              </div>
+            </div>
+            <div class="question-block" id="q6_3">
+              <div class="question-text"><span class="qnum">Q3.</span> The intermediate formed during EAS of benzene is called:</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q6_3','A','B')"><span class="opt-label">A</span> π complex</button>
+                <button class="option-btn" onclick="answer('q6_3','B','B')"><span class="opt-label">B</span> σ complex (arenium ion)</button>
+                <button class="option-btn" onclick="answer('q6_3','C','B')"><span class="opt-label">C</span> Carbene</button>
+                <button class="option-btn" onclick="answer('q6_3','D','B')"><span class="opt-label">D</span> Nitrene</button>
+              </div>
+              <div class="answer-reveal" id="ans_q6_3">
+                <span class="answer-label">✅ Correct: B</span>
+                <div class="explanation">EAS mechanism: E⁺ first forms a π complex (electrostatic attraction) then inserts to form a <strong>σ complex (Wheland intermediate / arenium ion)</strong>. The arenium ion has the electrophile covalently bonded to the ring carbon (sp³). Loss of H⁺ restores aromaticity. The σ complex is the rate-determining intermediate.</div>
+              </div>
+            </div>
+            <div class="question-block" id="q6_4">
+              <div class="question-text"><span class="qnum">Q4.</span> Which reaction converts benzene to cyclohexane?</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q6_4','A','B')"><span class="opt-label">A</span> Ozonolysis</button>
+                <button class="option-btn" onclick="answer('q6_4','B','B')"><span class="opt-label">B</span> Catalytic hydrogenation (Ni, Pt, Pd, H₂, high pressure)</button>
+                <button class="option-btn" onclick="answer('q6_4','C','B')"><span class="opt-label">C</span> Birch reduction</button>
+                <button class="option-btn" onclick="answer('q6_4','D','B')"><span class="opt-label">D</span> Friedel-Crafts reaction</button>
+              </div>
+              <div class="answer-reveal" id="ans_q6_4">
+                <span class="answer-label">✅ Correct: B</span>
+                <div class="explanation"><strong>Catalytic hydrogenation</strong> (H₂/Ni, high pressure, 200°C) adds 3 molecules of H₂ to benzene → cyclohexane. Birch reduction (Na/liq. NH₃ + alcohol) also reduces benzene but gives 1,4-cyclohexadiene (not cyclohexane). Birch reduction is selective — leaves electron-donating group substituent unconjugated.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- AR for aromaticity -->
+          <div class="drill-section" style="border-top-color:var(--accent3)">
+            <h3 style="color:var(--accent3)">🔀 Assertion-Reason — Aromaticity</h3>
+            <div class="drill-desc">(A) Both true, R explains | (B) Both true, R doesn't | (C) A true R false | (D) A false R true</div>
+            <div class="ar-block" id="ar6_1">
+              <div class="ar-label">A/R — Aromaticity</div>
+              <div class="ar-statement assertion"><span>A:</span> Benzene undergoes substitution reactions preferentially, not addition.</div>
+              <div class="ar-statement reason"><span>R:</span> Addition would disrupt the aromatic stability (resonance energy ~150 kJ/mol) of benzene.</div>
+              <div class="ar-options">
+                <button class="option-btn" onclick="answer('ar6_1','A','A')"><span class="opt-label">A</span> Both true, R explains A</button>
+                <button class="option-btn" onclick="answer('ar6_1','B','A')"><span class="opt-label">B</span> Both true, R doesn't explain</button>
+                <button class="option-btn" onclick="answer('ar6_1','C','A')"><span class="opt-label">C</span> A true, R false</button>
+                <button class="option-btn" onclick="answer('ar6_1','D','A')"><span class="opt-label">D</span> A false, R true</button>
+              </div>
+              <div class="answer-reveal" id="ans_ar6_1">
+                <span class="answer-label">✅ Correct: A</span>
+                <div class="explanation">Both are correct. Benzene has exceptional thermodynamic stability due to delocalization of 6π electrons (resonance energy ≈150 kJ/mol). Addition would convert sp² carbons to sp³, destroying conjugation and the aromatic stabilization. Hence benzene prefers <strong>electrophilic substitution</strong> which retains aromaticity.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MULTI-CONCEPT DRILL CH2 -->
+      <div class="drill-section">
+        <h3>🎯 Multi-Concept Mastery Drill — Chapter 9 (Hydrocarbons)</h3>
+        <div class="drill-desc">Combining concepts of alkanes, alkenes, alkynes & aromatics.</div>
+        <div class="question-block" id="mc2_1">
+          <div class="question-text"><span class="qnum">MC1.</span> A hydrocarbon X reacts with Br₂/CCl₄ AND alkaline KMnO₄, but does NOT decolourise NaNH₂ solution. What is X?</div>
+          <div class="options">
+            <button class="option-btn" onclick="answer('mc2_1','A','B')"><span class="opt-label">A</span> Ethane</button>
+            <button class="option-btn" onclick="answer('mc2_1','B','B')"><span class="opt-label">B</span> Ethene</button>
+            <button class="option-btn" onclick="answer('mc2_1','C','B')"><span class="opt-label">C</span> Ethyne</button>
+            <button class="option-btn" onclick="answer('mc2_1','D','B')"><span class="opt-label">D</span> Benzene</button>
+          </div>
+          <div class="answer-reveal" id="ans_mc2_1">
+            <span class="answer-label">✅ Correct: B</span>
+            <div class="explanation"><strong>Ethene (alkene)</strong>: decolourises Br₂/CCl₄ (adds Br₂ across C=C) ✓; decolourises alk. KMnO₄ ✓; does NOT react with NaNH₂ (that's for terminal alkynes with acidic H) ✓. Ethyne would react with NaNH₂. Benzene doesn't decolourise Br₂/CCl₄ easily.</div>
+          </div>
+        </div>
+        <div class="question-block" id="mc2_2">
+          <div class="question-text"><span class="qnum">MC2.</span> Lindlar's catalyst converts alkynes to: <span class="neet-tag">NEET 2022</span></div>
+          <div class="options">
+            <button class="option-btn" onclick="answer('mc2_2','A','B')"><span class="opt-label">A</span> trans-alkene</button>
+            <button class="option-btn" onclick="answer('mc2_2','B','B')"><span class="opt-label">B</span> cis-alkene</button>
+            <button class="option-btn" onclick="answer('mc2_2','C','B')"><span class="opt-label">C</span> alkane</button>
+            <button class="option-btn" onclick="answer('mc2_2','D','B')"><span class="opt-label">D</span> cycloalkane</button>
+          </div>
+          <div class="answer-reveal" id="ans_mc2_2">
+            <span class="answer-label">✅ Correct: B</span>
+            <div class="explanation">Lindlar's catalyst (Pd/CaCO₃ + quinoline or Pb(OAc)₂) is a <strong>poisoned/deactivated catalyst</strong> that converts alkynes to <strong>cis (Z)-alkene</strong> via syn addition of H₂. Birch reduction (Na/liq NH₃) gives trans-alkene. Regular H₂/Ni converts alkynes to alkanes.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="showChapter('ch1')">← Basic Principles</button>
+        <button class="btn btn-primary" onclick="showChapter('ch3')">Next: Haloalkanes →</button>
+      </div>
+    </div>
+
+    <!-- ======================== CHAPTER 3 ======================== -->
+    <div class="page" id="ch3">
+      <div class="chapter-header">
+        <div class="chapter-tag">Class XII · Chapter 6</div>
+        <div class="chapter-title">Haloalkanes & Haloarenes</div>
+        <div class="chapter-desc">SN1/SN2/E1/E2 mechanisms, stereochemistry, Grignard reagents and polyhalogen compounds.</div>
+      </div>
+
+      <div class="concept-card">
+        <div class="concept-header">
+          <div class="concept-num">CONCEPT 1</div>
+          <div class="concept-title">SN1 vs SN2 Mechanisms <span class="neet-tag">MOST ASKED</span></div>
+        </div>
+        <div class="concept-body">
+          <div class="theory">
+            <h4>SN2 (Bimolecular Nucleophilic Substitution)</h4>
+            <ul>
+              <li>Single step, concerted mechanism. Rate = k[RX][Nu]</li>
+              <li><em>Walden Inversion</em>: nucleophile attacks from back (180°) → configuration inverts</li>
+              <li>Favoured by: <strong>1° alkyl halides</strong>, strong nucleophiles, polar aprotic solvents (DMSO, DMF, acetone)</li>
+              <li>Methyl &gt; 1° &gt; 2° &gt; 3° (reactivity order for SN2)</li>
+            </ul>
+            <h4>SN1 (Unimolecular Nucleophilic Substitution)</h4>
+            <ul>
+              <li>Two steps. Rate-determining: formation of carbocation. Rate = k[RX]</li>
+              <li>Racemisation occurs (nucleophile attacks from both faces of planar carbocation)</li>
+              <li>Favoured by: <strong>3° alkyl halides</strong>, weak nucleophiles, polar protic solvents (water, alcohols)</li>
+              <li>3° &gt; 2° &gt; 1° (reactivity order for SN1)</li>
+            </ul>
+            <div class="formula-box">
+              <span class="label">Reactivity Comparison</span>
+              SN2: CH₃X &gt; 1° &gt; 2° &gt; 3° (steric hindrance ↑ = rate ↓)
+              SN1: 3° &gt; 2° &gt; 1° &gt; CH₃X (carbocation stability ↑ = rate ↑)
+            </div>
+            <div class="highlight-box trick">
+              💡 <strong>Solvents Memory Trick:</strong> SN1 = Protic (P for Protic, P for Polar) = water, alcohol. SN2 = Aprotic = DMSO, DMF, acetone, acetonitrile. Aprotic solvents don't stabilise anions → nucleophile remains "naked" and more reactive.
+            </div>
+          </div>
+          <div class="section-divider"></div>
+          <div class="practice-section">
+            <h3><span class="icon">PRACTICE</span> SN1 and SN2</h3>
+            <div class="question-block" id="q7_1">
+              <div class="question-text"><span class="qnum">Q1.</span> Which substrate undergoes SN2 most readily?</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q7_1','A','A')"><span class="opt-label">A</span> CH₃Br</button>
+                <button class="option-btn" onclick="answer('q7_1','B','A')"><span class="opt-label">B</span> CH₃CH₂Br</button>
+                <button class="option-btn" onclick="answer('q7_1','C','A')"><span class="opt-label">C</span> (CH₃)₂CHBr</button>
+                <button class="option-btn" onclick="answer('q7_1','D','A')"><span class="opt-label">D</span> (CH₃)₃CBr</button>
+              </div>
+              <div class="answer-reveal" id="ans_q7_1">
+                <span class="answer-label">✅ Correct: A</span>
+                <div class="explanation"><strong>CH₃Br (methyl bromide)</strong> has no steric hindrance around the carbon. SN2 is back-side attack — any bulkiness slows it down. Methyl &gt; 1° &gt; 2° &gt; 3° for SN2. (CH₃)₃CBr (tert-butyl bromide) is essentially inert toward SN2.</div>
+              </div>
+            </div>
+            <div class="question-block" id="q7_2">
+              <div class="question-text"><span class="qnum">Q2.</span> Hydrolysis of (R)-2-bromobutane by SN2 mechanism gives:</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q7_2','A','C')"><span class="opt-label">A</span> (R)-2-butanol</button>
+                <button class="option-btn" onclick="answer('q7_2','B','C')"><span class="opt-label">B</span> Racemic 2-butanol</button>
+                <button class="option-btn" onclick="answer('q7_2','C','C')"><span class="opt-label">C</span> (S)-2-butanol</button>
+                <button class="option-btn" onclick="answer('q7_2','D','C')"><span class="opt-label">D</span> 1-butanol</button>
+              </div>
+              <div class="answer-reveal" id="ans_q7_2">
+                <span class="answer-label">✅ Correct: C</span>
+                <div class="explanation">SN2 proceeds with <strong>Walden inversion</strong> (backside attack, 180°). The configuration at the chiral centre is inverted. (R)-2-bromobutane → <strong>(S)-2-butanol</strong>. SN1 would give racemisation (R+S mixture) since planar carbocation is attacked from both sides.</div>
+              </div>
+            </div>
+            <div class="question-block" id="q7_3">
+              <div class="question-text"><span class="qnum">Q3.</span> The order of reactivity of alkyl halides toward SN1 is:</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q7_3','A','D')"><span class="opt-label">A</span> CH₃X &gt; 1° &gt; 2° &gt; 3°</button>
+                <button class="option-btn" onclick="answer('q7_3','B','D')"><span class="opt-label">B</span> 1° &gt; 2° &gt; 3° &gt; CH₃X</button>
+                <button class="option-btn" onclick="answer('q7_3','C','D')"><span class="opt-label">C</span> All equal</button>
+                <button class="option-btn" onclick="answer('q7_3','D','D')"><span class="opt-label">D</span> 3° &gt; 2° &gt; 1° &gt; CH₃X</button>
+              </div>
+              <div class="answer-reveal" id="ans_q7_3">
+                <span class="answer-label">✅ Correct: D</span>
+                <div class="explanation">SN1 rate depends on carbocation stability. <strong>3° &gt; 2° &gt; 1° &gt; CH₃⁺</strong> (carbocation stability). More stable carbocation = faster SN1. CH₃⁺ is virtually impossible. Tertiary carbocation is highly stabilised by 3 alkyl groups via +I and hyperconjugation.</div>
+              </div>
+            </div>
+            <div class="question-block" id="q7_4">
+              <div class="question-text"><span class="qnum">Q4.</span> Which solvent best promotes SN2 reaction?</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q7_4','A','C')"><span class="opt-label">A</span> Water (H₂O)</button>
+                <button class="option-btn" onclick="answer('q7_4','B','C')"><span class="opt-label">B</span> Ethanol</button>
+                <button class="option-btn" onclick="answer('q7_4','C','C')"><span class="opt-label">C</span> DMSO (dimethylsulfoxide)</button>
+                <button class="option-btn" onclick="answer('q7_4','D','C')"><span class="opt-label">D</span> Acetic acid</button>
+              </div>
+              <div class="answer-reveal" id="ans_q7_4">
+                <span class="answer-label">✅ Correct: C</span>
+                <div class="explanation"><strong>DMSO (polar aprotic solvent)</strong> best promotes SN2. Polar aprotic solvents dissolve ionic compounds well but do NOT form H-bonds with the nucleophile. This leaves the nucleophile "bare" and highly reactive. Protic solvents (water, alcohol) solvate/stabilize both the nucleophile and the carbocation intermediate, favouring SN1.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="drill-section" style="border-top-color:var(--accent3)">
+            <h3 style="color:var(--accent3)">🔀 Assertion-Reason — SN Reactions</h3>
+            <div class="drill-desc">(A) Both true, R explains | (B) Both true, R doesn't | (C) A true R false | (D) A false R true</div>
+            <div class="ar-block" id="ar7_1">
+              <div class="ar-label">A/R — SN1/SN2</div>
+              <div class="ar-statement assertion"><span>A:</span> tert-Butyl bromide does not undergo SN2 reaction with NaOH.</div>
+              <div class="ar-statement reason"><span>R:</span> Three bulky methyl groups create steric hindrance, preventing backside attack by OH⁻.</div>
+              <div class="ar-options">
+                <button class="option-btn" onclick="answer('ar7_1','A','A')"><span class="opt-label">A</span> Both true, R explains A</button>
+                <button class="option-btn" onclick="answer('ar7_1','B','A')"><span class="opt-label">B</span> Both true, R doesn't explain</button>
+                <button class="option-btn" onclick="answer('ar7_1','C','A')"><span class="opt-label">C</span> A true, R false</button>
+                <button class="option-btn" onclick="answer('ar7_1','D','A')"><span class="opt-label">D</span> A false, R true</button>
+              </div>
+              <div class="answer-reveal" id="ans_ar7_1">
+                <span class="answer-label">✅ Correct: A</span>
+                <div class="explanation">Both are true and R correctly explains A. In SN2, the nucleophile must approach from the back (180° to leaving group). Three methyl groups in (CH₃)₃CBr create extreme <strong>steric hindrance</strong>, blocking the approach of OH⁻. Hence tert-butyl bromide goes through SN1 (forms stable 3° carbocation) with NaOH, not SN2.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="showChapter('ch2')">← Hydrocarbons</button>
+        <button class="btn btn-primary" onclick="showChapter('ch4')">Next: Alcohols & Phenols →</button>
+      </div>
+    </div>
+
+    <!-- ======================== CHAPTER 4 ======================== -->
+    <div class="page" id="ch4">
+      <div class="chapter-header">
+        <div class="chapter-tag">Class XII · Chapter 7</div>
+        <div class="chapter-title">Alcohols, Phenols & Ethers</div>
+        <div class="chapter-desc">Acidity/reactivity comparisons, preparation, reactions and special tests.</div>
+      </div>
+
+      <div class="concept-card">
+        <div class="concept-header">
+          <div class="concept-num">CONCEPT 1</div>
+          <div class="concept-title">Acidity of Alcohols vs Phenols & Key Reactions <span class="neet-tag">MOST ASKED</span></div>
+        </div>
+        <div class="concept-body">
+          <div class="theory">
+            <h4>Acidity Comparison</h4>
+            <div class="formula-box">
+              <span class="label">Acidity Order</span>
+              H₂CO₃ &gt; Phenol (pKa 10) &gt; H₂O &gt; ROH (pKa ~16-18) &gt; terminal alkynes (pKa 25) &gt; H₂ &gt; alkanes
+            </div>
+            <p><strong>Why is phenol more acidic than alcohol?</strong> Phenoxide ion (C₆H₅O⁻) is stabilised by resonance with the benzene ring (5 resonance structures). Alkoxide ion (RO⁻) has no such stabilisation. More stable conjugate base = stronger acid.</p>
+
+            <h4>Important Reactions of Alcohols</h4>
+            <ul>
+              <li><strong>Lucas Test:</strong> 3° ROH → immediate turbidity with ZnCl₂/conc. HCl at room temperature. 2° → turbid after 5 min. 1° → no turbidity at room temp.</li>
+              <li><strong>Dehydration:</strong> With conc. H₂SO₄: at 170°C → alkene; at 140°C → ether (intermolecular). Follows Saytzeff's rule (more substituted alkene preferred).</li>
+              <li><strong>Esterification:</strong> ROH + RCOOH ⇌ RCOOR + H₂O (Fischer esterification, H⁺ cat.)</li>
+            </ul>
+
+            <h4>Important Reactions of Phenol</h4>
+            <ul>
+              <li><strong>Kolbe Reaction:</strong> Phenol + CO₂ (conc. NaOH, high P, 125°C) → Sodium salicylate (sodium 2-hydroxybenzoate). Aspirin is made from salicylic acid.</li>
+              <li><strong>Reimer-Tiemann Reaction:</strong> Phenol + CHCl₃ + KOH → ortho-hydroxybenzaldehyde (salicylaldehyde). Introduces –CHO at ortho position.</li>
+              <li><strong>Bromination:</strong> Phenol + Br₂(aq) → 2,4,6-tribromophenol (white precipitate, no catalyst needed!).</li>
+            </ul>
+            <div class="highlight-box trick">
+              💡 <strong>NEET Trick:</strong> Phenol reacts with NaHCO₃? NO! Phenol is a weaker acid than H₂CO₃ so it does NOT dissolve in NaHCO₃ but DOES dissolve in NaOH. Benzoic acid reacts with NaHCO₃ (it's a stronger acid). This is a key distinction tested every year!
+            </div>
+          </div>
+          <div class="section-divider"></div>
+          <div class="practice-section">
+            <h3><span class="icon">PRACTICE</span> Alcohols & Phenols</h3>
+            <div class="question-block" id="q8_1">
+              <div class="question-text"><span class="qnum">Q1.</span> Which compound gives immediate turbidity with Lucas reagent?</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q8_1','A','C')"><span class="opt-label">A</span> n-propanol</button>
+                <button class="option-btn" onclick="answer('q8_1','B','C')"><span class="opt-label">B</span> isopropanol (2-propanol)</button>
+                <button class="option-btn" onclick="answer('q8_1','C','C')"><span class="opt-label">C</span> tert-butanol</button>
+                <button class="option-btn" onclick="answer('q8_1','D','C')"><span class="opt-label">D</span> ethanol</button>
+              </div>
+              <div class="answer-reveal" id="ans_q8_1">
+                <span class="answer-label">✅ Correct: C</span>
+                <div class="explanation"><strong>tert-butanol (3° alcohol)</strong> gives immediate turbidity. Lucas test = ZnCl₂ + conc. HCl. 3° alcohols undergo SN1 very fast → alkyl chloride (insoluble) → immediate turbidity. 2° = 5 min. 1° = no turbidity at room temp (need heat). Used to distinguish 1°, 2°, 3° alcohols up to 6 carbons.</div>
+              </div>
+            </div>
+            <div class="question-block" id="q8_2">
+              <div class="question-text"><span class="qnum">Q2.</span> Phenol does NOT react with:</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q8_2','A','C')"><span class="opt-label">A</span> NaOH solution</button>
+                <button class="option-btn" onclick="answer('q8_2','B','C')"><span class="opt-label">B</span> Bromine water</button>
+                <button class="option-btn" onclick="answer('q8_2','C','C')"><span class="opt-label">C</span> NaHCO₃ solution</button>
+                <button class="option-btn" onclick="answer('q8_2','D','C')"><span class="opt-label">D</span> Acetic anhydride</button>
+              </div>
+              <div class="answer-reveal" id="ans_q8_2">
+                <span class="answer-label">✅ Correct: C</span>
+                <div class="explanation">Phenol (pKa ≈ 10) is a <strong>weaker acid than H₂CO₃</strong> (pKa ≈ 6.3). NaHCO₃ can only neutralise acids stronger than H₂CO₃. Hence phenol doesn't dissolve in NaHCO₃. It dissolves in NaOH (strong base). Carboxylic acids (pKa ~5) react with NaHCO₃ — used to distinguish phenol from carboxylic acid!</div>
+              </div>
+            </div>
+            <div class="question-block" id="q8_3">
+              <div class="question-text"><span class="qnum">Q3.</span> The Reimer-Tiemann reaction introduces which group into phenol?</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q8_3','A','B')"><span class="opt-label">A</span> –COOH at para position</button>
+                <button class="option-btn" onclick="answer('q8_3','B','B')"><span class="opt-label">B</span> –CHO at ortho position</button>
+                <button class="option-btn" onclick="answer('q8_3','C','B')"><span class="opt-label">C</span> –NO₂ at ortho position</button>
+                <button class="option-btn" onclick="answer('q8_3','D','B')"><span class="opt-label">D</span> –SO₃H at para position</button>
+              </div>
+              <div class="answer-reveal" id="ans_q8_3">
+                <span class="answer-label">✅ Correct: B</span>
+                <div class="explanation">Reimer-Tiemann: Phenol + CHCl₃ + KOH → <strong>ortho-hydroxybenzaldehyde (salicylaldehyde)</strong>. The –CHO group is introduced at the ortho position. Mechanism involves dichlorocarbene (:CCl₂) as electrophile, which attacks ortho position of phenoxide. Kolbe reaction introduces –COOH (via CO₂), not –CHO.</div>
+              </div>
+            </div>
+            <div class="question-block" id="q8_4">
+              <div class="question-text"><span class="qnum">Q4.</span> Dehydration of 2-methylpropan-2-ol at 170°C with H₂SO₄ gives:</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q8_4','A','B')"><span class="opt-label">A</span> 1-methylpropene</button>
+                <button class="option-btn" onclick="answer('q8_4','B','B')"><span class="opt-label">B</span> 2-methylpropene (isobutylene)</button>
+                <button class="option-btn" onclick="answer('q8_4','C','B')"><span class="opt-label">C</span> Diisopropyl ether</button>
+                <button class="option-btn" onclick="answer('q8_4','D','B')"><span class="opt-label">D</span> Butane</button>
+              </div>
+              <div class="answer-reveal" id="ans_q8_4">
+                <span class="answer-label">✅ Correct: B</span>
+                <div class="explanation">2-methylpropan-2-ol = (CH₃)₃COH. Dehydration at 170°C by E1 mechanism (forms 3° carbocation). Loss of H gives most substituted alkene = <strong>2-methylpropene: (CH₃)₂C=CH₂</strong> (Saytzeff's rule). At 140°C, intermolecular dehydration would give ether.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="drill-section" style="border-top-color:var(--accent3)">
+            <h3 style="color:var(--accent3)">🔀 Assertion-Reason</h3>
+            <div class="drill-desc">(A) Both true, R explains | (B) Both true, R doesn't | (C) A true R false | (D) A false R true</div>
+            <div class="ar-block" id="ar8_1">
+              <div class="ar-label">A/R — Phenol vs Alcohol</div>
+              <div class="ar-statement assertion"><span>A:</span> Phenol is more acidic than ethanol.</div>
+              <div class="ar-statement reason"><span>R:</span> The phenoxide ion is stabilised by resonance with the benzene ring, whereas ethoxide ion has no resonance stabilisation.</div>
+              <div class="ar-options">
+                <button class="option-btn" onclick="answer('ar8_1','A','A')"><span class="opt-label">A</span> Both true, R explains A</button>
+                <button class="option-btn" onclick="answer('ar8_1','B','A')"><span class="opt-label">B</span> Both true, not related</button>
+                <button class="option-btn" onclick="answer('ar8_1','C','A')"><span class="opt-label">C</span> A true, R false</button>
+                <button class="option-btn" onclick="answer('ar8_1','D','A')"><span class="opt-label">D</span> A false, R true</button>
+              </div>
+              <div class="answer-reveal" id="ans_ar8_1">
+                <span class="answer-label">✅ Correct: A</span>
+                <div class="explanation">Both are true and R correctly explains A. Phenol pKa ≈ 10, ethanol pKa ≈ 16. Phenoxide (C₆H₅O⁻) has 5 resonance structures with the benzene ring, distributing the negative charge → greater stability → easier to form → phenol is a stronger (more acidic) compound than ethanol.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="showChapter('ch3')">← Haloalkanes</button>
+        <button class="btn btn-primary" onclick="showChapter('ch5')">Next: Aldehydes & Ketones →</button>
+      </div>
+    </div>
+
+    <!-- CH5 -->
+    <div class="page" id="ch5">
+      <div class="chapter-header">
+        <div class="chapter-tag">Class XII · Chapter 8</div>
+        <div class="chapter-title">Aldehydes, Ketones & Carboxylic Acids</div>
+        <div class="chapter-desc">Carbonyl chemistry — the heart of organic chemistry for NEET.</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-header">
+          <div class="concept-num">CONCEPT 1</div>
+          <div class="concept-title">Nucleophilic Addition & Named Reactions <span class="neet-tag">MOST ASKED</span></div>
+        </div>
+        <div class="concept-body">
+          <div class="theory">
+            <h4>Why Nucleophilic Addition?</h4>
+            <p>The C=O group is polarised: δ+ on C, δ- on O. Carbon is electrophilic → attacked by nucleophile. Contrast with alkene (not polarised much) which undergoes electrophilic addition.</p>
+            <h4>Reactivity of Carbonyl Compounds</h4>
+            <div class="formula-box">
+              <span class="label">Reactivity toward nucleophilic addition</span>
+              HCHO &gt; RCHO &gt; RCOR' &gt; RCOOR' &gt; RCONH₂
+              (More electrophilic C = more reactive; alkyl groups donate electrons, decrease reactivity)
+            </div>
+
+            <h4>Key Named Reactions — Aldehydes & Ketones</h4>
+            <table>
+              <tr><th>Reaction</th><th>Reagent</th><th>Product / Use</th></tr>
+              <tr><td>Aldol Condensation</td><td>dil NaOH, aldehydes/ketones with α-H</td><td>β-hydroxy carbonyl → α,β-unsaturated on heating</td></tr>
+              <tr><td>Cannizzaro Reaction</td><td>conc. NaOH, no α-H (HCHO, C₆H₅CHO)</td><td>Disproportionation → alcohol + carboxylate</td></tr>
+              <tr><td>Clemmensen Reduction</td><td>Zn-Hg/conc. HCl</td><td>C=O → CH₂ (in acidic medium)</td></tr>
+              <tr><td>Wolff-Kishner Reduction</td><td>NH₂NH₂/KOH/ethylene glycol</td><td>C=O → CH₂ (in basic medium)</td></tr>
+              <tr><td>Tollens' Test</td><td>AgNO₃/NH₄OH (Tollen's reagent)</td><td>Aldehyde → silver mirror. Ketones: NO reaction</td></tr>
+              <tr><td>Fehling's Test</td><td>Fehling A + B (Cu²⁺)</td><td>Aliphatic aldehyde → red Cu₂O. Aromatic aldehydes: NO reaction</td></tr>
+            </table>
+            <div class="highlight-box warning">
+              ⚠️ <strong>Key Distinction:</strong> Benzaldehyde (aromatic aldehyde) gives Tollens' test POSITIVE but Fehling's test NEGATIVE. Aliphatic aldehydes give BOTH positive. Ketones give NEITHER.
+            </div>
+          </div>
+          <div class="section-divider"></div>
+          <div class="practice-section">
+            <h3><span class="icon">PRACTICE</span> Carbonyl Reactions</h3>
+            <div class="question-block" id="q9_1">
+              <div class="question-text"><span class="qnum">Q1.</span> Which compound gives positive Fehling's test?</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q9_1','A','B')"><span class="opt-label">A</span> Acetone</button>
+                <button class="option-btn" onclick="answer('q9_1','B','B')"><span class="opt-label">B</span> Acetaldehyde (ethanal)</button>
+                <button class="option-btn" onclick="answer('q9_1','C','B')"><span class="opt-label">C</span> Benzaldehyde</button>
+                <button class="option-btn" onclick="answer('q9_1','D','B')"><span class="opt-label">D</span> Acetophenone</button>
+              </div>
+              <div class="answer-reveal" id="ans_q9_1">
+                <span class="answer-label">✅ Correct: B</span>
+                <div class="explanation"><strong>Acetaldehyde (aliphatic aldehyde)</strong> gives positive Fehling's test (brick-red precipitate of Cu₂O). Fehling's test: positive for aliphatic aldehydes only. Benzaldehyde (aromatic) = negative. Ketones = negative. Tollens' test is positive for both aliphatic and aromatic aldehydes.</div>
+              </div>
+            </div>
+            <div class="question-block" id="q9_2">
+              <div class="question-text"><span class="qnum">Q2.</span> Cannizzaro reaction is given by:</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q9_2','A','C')"><span class="opt-label">A</span> Ethanal (CH₃CHO)</button>
+                <button class="option-btn" onclick="answer('q9_2','B','C')"><span class="opt-label">B</span> Propanal</button>
+                <button class="option-btn" onclick="answer('q9_2','C','C')"><span class="opt-label">C</span> Methanal (HCHO)</button>
+                <button class="option-btn" onclick="answer('q9_2','D','C')"><span class="opt-label">D</span> Butanone</button>
+              </div>
+              <div class="answer-reveal" id="ans_q9_2">
+                <span class="answer-label">✅ Correct: C</span>
+                <div class="explanation">Cannizzaro reaction requires an aldehyde with <strong>NO α-hydrogen</strong>. Methanal (HCHO) has no α-C, so no α-H. With conc. NaOH: 2HCHO → CH₃OH + HCOONa. Ethanal and propanal have α-H → undergo Aldol condensation instead. Benzaldehyde (C₆H₅CHO) also undergoes Cannizzaro.</div>
+              </div>
+            </div>
+            <div class="question-block" id="q9_3">
+              <div class="question-text"><span class="qnum">Q3.</span> Aldol condensation requires:</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q9_3','A','C')"><span class="opt-label">A</span> No α-hydrogen in the carbonyl compound</button>
+                <button class="option-btn" onclick="answer('q9_3','B','C')"><span class="opt-label">B</span> Anhydrous AlCl₃</button>
+                <button class="option-btn" onclick="answer('q9_3','C','C')"><span class="opt-label">C</span> At least one α-hydrogen in the carbonyl compound</button>
+                <button class="option-btn" onclick="answer('q9_3','D','C')"><span class="opt-label">D</span> Grignard reagent</button>
+              </div>
+              <div class="answer-reveal" id="ans_q9_3">
+                <span class="answer-label">✅ Correct: C</span>
+                <div class="explanation">Aldol condensation: The base (NaOH) removes an <strong>α-hydrogen</strong> to form an enolate anion. This nucleophilic enolate attacks the carbonyl carbon of another molecule. If no α-H, aldol doesn't occur (Cannizzaro occurs instead for aldehydes). Condition: dilute NaOH or dilute HCl.</div>
+              </div>
+            </div>
+            <div class="question-block" id="q9_4">
+              <div class="question-text"><span class="qnum">Q4.</span> Reactivity toward nucleophilic addition: HCHO vs CH₃CHO vs CH₃COCH₃ — correct order?</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q9_4','A','A')"><span class="opt-label">A</span> HCHO &gt; CH₃CHO &gt; CH₃COCH₃</button>
+                <button class="option-btn" onclick="answer('q9_4','B','A')"><span class="opt-label">B</span> CH₃COCH₃ &gt; CH₃CHO &gt; HCHO</button>
+                <button class="option-btn" onclick="answer('q9_4','C','A')"><span class="opt-label">C</span> CH₃CHO &gt; HCHO &gt; CH₃COCH₃</button>
+                <button class="option-btn" onclick="answer('q9_4','D','A')"><span class="opt-label">D</span> All equal</button>
+              </div>
+              <div class="answer-reveal" id="ans_q9_4">
+                <span class="answer-label">✅ Correct: A</span>
+                <div class="explanation"><strong>HCHO &gt; CH₃CHO &gt; CH₃COCH₃</strong>. Reasons: (1) Steric factor: fewer groups around carbonyl C = less hindered = more reactive. (2) Electronic factor: alkyl groups donate electrons (+I) making C less electrophilic. Ketone has 2 alkyl groups → least reactive. HCHO has no alkyl groups → most electrophilic → most reactive.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="drill-section" style="border-top-color:var(--accent3)">
+            <h3 style="color:var(--accent3)">🔀 Assertion-Reason — Aldehydes & Ketones</h3>
+            <div class="drill-desc">(A) Both true, R explains | (B) Both true, R doesn't | (C) A true R false | (D) A false R true</div>
+            <div class="ar-block" id="ar9_1">
+              <div class="ar-label">A/R — Fehling's Test</div>
+              <div class="ar-statement assertion"><span>A:</span> Benzaldehyde does not give Fehling's test but gives Tollens' test.</div>
+              <div class="ar-statement reason"><span>R:</span> Fehling's solution contains mild oxidising agent (Cu²⁺) which can only oxidise aliphatic aldehydes, not aromatic ones; Tollens' (Ag⁺/NH₃) is a stronger oxidising agent.</div>
+              <div class="ar-options">
+                <button class="option-btn" onclick="answer('ar9_1','A','A')"><span class="opt-label">A</span> Both true, R explains A</button>
+                <button class="option-btn" onclick="answer('ar9_1','B','A')"><span class="opt-label">B</span> Both true, not related</button>
+                <button class="option-btn" onclick="answer('ar9_1','C','A')"><span class="opt-label">C</span> A true, R false</button>
+                <button class="option-btn" onclick="answer('ar9_1','D','A')"><span class="opt-label">D</span> A false, R true</button>
+              </div>
+              <div class="answer-reveal" id="ans_ar9_1">
+                <span class="answer-label">✅ Correct: A</span>
+                <div class="explanation">Both true. R correctly explains A. Fehling's reagent (Cu²⁺ in alkaline tartrate) is a mild oxidant — can only oxidise aliphatic aldehydes. Aromatic aldehydes are less reactive due to resonance stabilisation. Tollens' reagent ([Ag(NH₃)₂]⁺) is a stronger, more selective oxidant that oxidises both aliphatic and aromatic aldehydes to their respective carboxylates.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="showChapter('ch4')">← Alcohols & Phenols</button>
+        <button class="btn btn-primary" onclick="showChapter('ch6')">Next: Amines →</button>
+      </div>
+    </div>
+
+    <!-- CH6 -->
+    <div class="page" id="ch6">
+      <div class="chapter-header">
+        <div class="chapter-tag">Class XII · Chapter 9</div>
+        <div class="chapter-title">Amines</div>
+        <div class="chapter-desc">Basicity, preparation, reactions, diazonium salts.</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-header">
+          <div class="concept-num">CONCEPT 1</div>
+          <div class="concept-title">Basicity of Amines <span class="neet-tag">MOST ASKED</span></div>
+        </div>
+        <div class="concept-body">
+          <div class="theory">
+            <h4>Basicity Order of Amines</h4>
+            <p>Amines act as bases by donating the lone pair on N. More available lone pair = stronger base.</p>
+            <div class="formula-box">
+              <span class="label">In Gas Phase (no solvent effects)</span>
+              (CH₃)₃N &gt; (CH₃)₂NH &gt; CH₃NH₂ &gt; NH₃ &gt; C₆H₅NH₂
+              (More alkyl groups = more +I = more electron density on N)
+            </div>
+            <div class="formula-box">
+              <span class="label">In Aqueous Solution (solvation effect)</span>
+              (CH₃)₂NH &gt; CH₃NH₂ &gt; (CH₃)₃N &gt; NH₃ &gt; C₆H₅NH₂
+              (Trimethylamine has poor solvation due to 3 bulky methyl groups)
+            </div>
+            <p><strong>Aniline (C₆H₅NH₂)</strong> is much weaker base than alkylamines because the lone pair on N is delocalised into the benzene ring (resonance). Less available → weaker base.</p>
+
+            <h4>Hinsberg Test (Distinguish 1°, 2°, 3° Amines)</h4>
+            <ul>
+              <li><strong>1° Amine + benzenesulfonyl chloride:</strong> Soluble in KOH (acidic S–H product forms, soluble in base)</li>
+              <li><strong>2° Amine + benzenesulfonyl chloride:</strong> Insoluble in KOH (no acidic H)</li>
+              <li><strong>3° Amine:</strong> Does NOT react with benzenesulfonyl chloride</li>
+            </ul>
+            <div class="highlight-box trick">
+              💡 <strong>Basicity Summary:</strong> Aliphatic 2° &gt; 1° &gt; 3° (in water). Aromatic amine is much less basic than aliphatic. p-Nitroaniline &lt; aniline &lt; p-methylaniline (EWG decreases, EDG increases basicity of aniline).
+            </div>
+
+            <h4>Diazonium Salts & Coupling</h4>
+            <p>Aniline + NaNO₂ + HCl, 0–5°C → Benzene diazonium chloride (C₆H₅N₂⁺Cl⁻). Key reactions:</p>
+            <ul>
+              <li>Coupling with phenol/aniline (alkaline/slightly acidic) → azo dyes (–N=N– linkage)</li>
+              <li>Sandmeyer reaction: replace –N₂⁺ with –Cl, –Br, –CN (using CuCl/CuBr/CuCN)</li>
+              <li>Balz-Schiemann reaction: replace –N₂⁺ with –F (using HBF₄)</li>
+            </ul>
+          </div>
+          <div class="section-divider"></div>
+          <div class="practice-section">
+            <h3><span class="icon">PRACTICE</span> Amines</h3>
+            <div class="question-block" id="q10_1">
+              <div class="question-text"><span class="qnum">Q1.</span> Basic strength order in aqueous solution is:</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q10_1','A','B')"><span class="opt-label">A</span> (CH₃)₃N &gt; (CH₃)₂NH &gt; CH₃NH₂</button>
+                <button class="option-btn" onclick="answer('q10_1','B','B')"><span class="opt-label">B</span> (CH₃)₂NH &gt; CH₃NH₂ &gt; (CH₃)₃N</button>
+                <button class="option-btn" onclick="answer('q10_1','C','B')"><span class="opt-label">C</span> CH₃NH₂ &gt; (CH₃)₂NH &gt; (CH₃)₃N</button>
+                <button class="option-btn" onclick="answer('q10_1','D','B')"><span class="opt-label">D</span> All have equal basicity</button>
+              </div>
+              <div class="answer-reveal" id="ans_q10_1">
+                <span class="answer-label">✅ Correct: B</span>
+                <div class="explanation">In aqueous solution: <strong>(CH₃)₂NH &gt; CH₃NH₂ &gt; (CH₃)₃N &gt; NH₃</strong>. Secondary amine (dimethylamine) is strongest because it balances both +I effect (2 methyl groups) and solvation. Trimethylamine, despite 3 methyl groups, has poor H-bonding/solvation of its conjugate acid (bulky methyl groups interfere). This is the standard NEET order.</div>
+              </div>
+            </div>
+            <div class="question-block" id="q10_2">
+              <div class="question-text"><span class="qnum">Q2.</span> Gabriel synthesis is used to prepare:</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q10_2','A','B')"><span class="opt-label">A</span> Secondary amines</button>
+                <button class="option-btn" onclick="answer('q10_2','B','B')"><span class="opt-label">B</span> Primary aliphatic amines (pure)</button>
+                <button class="option-btn" onclick="answer('q10_2','C','B')"><span class="opt-label">C</span> Tertiary amines</button>
+                <button class="option-btn" onclick="answer('q10_2','D','B')"><span class="opt-label">D</span> Aniline</button>
+              </div>
+              <div class="answer-reveal" id="ans_q10_2">
+                <span class="answer-label">✅ Correct: B</span>
+                <div class="explanation">Gabriel synthesis: Phthalimide + KOH → potassium phthalimide + RX → N-alkylphthalimide + H₂O/H₂NNH₂ → <strong>pure primary aliphatic amine (RNH₂)</strong>. This avoids contamination by 2° and 3° amines. It cannot be used for aromatic primary amines (aryl halides don't react in SN2).</div>
+              </div>
+            </div>
+            <div class="question-block" id="q10_3">
+              <div class="question-text"><span class="qnum">Q3.</span> Aniline is a weaker base than methylamine because:</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q10_3','A','C')"><span class="opt-label">A</span> –NH₂ has higher electronegativity in aniline</button>
+                <button class="option-btn" onclick="answer('q10_3','B','C')"><span class="opt-label">B</span> Methylamine has –I effect</button>
+                <button class="option-btn" onclick="answer('q10_3','C','C')"><span class="opt-label">C</span> Lone pair on N in aniline is delocalized into the benzene ring</button>
+                <button class="option-btn" onclick="answer('q10_3','D','C')"><span class="opt-label">D</span> Aniline has a larger molecular size</button>
+              </div>
+              <div class="answer-reveal" id="ans_q10_3">
+                <span class="answer-label">✅ Correct: C</span>
+                <div class="explanation">In aniline, the lone pair on N is in conjugation with the benzene π system (resonance). This means the lone pair is <strong>delocalised into the ring</strong> and is less available for donation to a proton. Hence aniline is a much weaker base (pKb ≈ 9.4) compared to methylamine (pKb ≈ 3.4). This is a direct consequence of the +M effect of –NH₂ on the ring.</div>
+              </div>
+            </div>
+            <div class="question-block" id="q10_4">
+              <div class="question-text"><span class="qnum">Q4.</span> Diazonium salt is converted to fluorobenzene by:</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q10_4','A','C')"><span class="opt-label">A</span> Sandmeyer reaction with CuF</button>
+                <button class="option-btn" onclick="answer('q10_4','B','C')"><span class="opt-label">B</span> Gattermann reaction</button>
+                <button class="option-btn" onclick="answer('q10_4','C','C')"><span class="opt-label">C</span> Balz-Schiemann reaction (HBF₄)</button>
+                <button class="option-btn" onclick="answer('q10_4','D','C')"><span class="opt-label">D</span> Wurtz reaction</button>
+              </div>
+              <div class="answer-reveal" id="ans_q10_4">
+                <span class="answer-label">✅ Correct: C</span>
+                <div class="explanation"><strong>Balz-Schiemann reaction:</strong> ArN₂⁺Cl⁻ + HBF₄ → ArN₂⁺BF₄⁻ (arene diazonium tetrafluoroborate) → heat → ArF + N₂ + BF₃. This is the method for introducing –F into an aromatic ring via diazonium salt. Sandmeyer works for –Cl, –Br, –CN using CuCl/CuBr/CuCN respectively.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="drill-section" style="border-top-color:var(--accent3)">
+            <h3 style="color:var(--accent3)">🔀 Assertion-Reason — Amines</h3>
+            <div class="drill-desc">(A) Both true, R explains | (B) Both true, R doesn't | (C) A true R false | (D) A false R true</div>
+            <div class="ar-block" id="ar10_1">
+              <div class="ar-label">A/R — Basicity of Amines</div>
+              <div class="ar-statement assertion"><span>A:</span> p-Nitroaniline is a weaker base than aniline.</div>
+              <div class="ar-statement reason"><span>R:</span> The –NO₂ group at para position withdraws electrons from the N lone pair through resonance (–M effect), further reducing availability of the lone pair.</div>
+              <div class="ar-options">
+                <button class="option-btn" onclick="answer('ar10_1','A','A')"><span class="opt-label">A</span> Both true, R explains A</button>
+                <button class="option-btn" onclick="answer('ar10_1','B','A')"><span class="opt-label">B</span> Both true, not related</button>
+                <button class="option-btn" onclick="answer('ar10_1','C','A')"><span class="opt-label">C</span> A true, R false</button>
+                <button class="option-btn" onclick="answer('ar10_1','D','A')"><span class="opt-label">D</span> A false, R true</button>
+              </div>
+              <div class="answer-reveal" id="ans_ar10_1">
+                <span class="answer-label">✅ Correct: A</span>
+                <div class="explanation">Both true, R explains A. –NO₂ at para position has a strong –M effect, conjugated through the ring with the –NH₂ group. Resonance structures show N lone pair donated toward the –NO₂ group, making the lone pair even less available. Basicity: p-toluidine (–CH₃, +M) &gt; aniline &gt; p-nitroaniline (–NO₂, –M). pKb order: opposite of basicity order.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="showChapter('ch5')">← Aldehydes & Ketones</button>
+        <button class="btn btn-primary" onclick="showChapter('ch7')">Next: Biomolecules →</button>
+      </div>
+    </div>
+
+    <!-- CH7 Biomolecules -->
+    <div class="page" id="ch7">
+      <div class="chapter-header">
+        <div class="chapter-tag">Class XII · Chapter 10</div>
+        <div class="chapter-title">Biomolecules</div>
+        <div class="chapter-desc">Carbohydrates, proteins, nucleic acids, vitamins and enzymes for NEET.</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-header">
+          <div class="concept-num">CONCEPT 1</div>
+          <div class="concept-title">Carbohydrates — Classification & Key Facts <span class="neet-tag">HIGH PRIORITY</span></div>
+        </div>
+        <div class="concept-body">
+          <div class="theory">
+            <h4>Classification</h4>
+            <ul>
+              <li><strong>Monosaccharides:</strong> Cannot be hydrolysed further. Glucose (C₆H₁₂O₆), Fructose, Galactose, Ribose, Deoxyribose.</li>
+              <li><strong>Disaccharides:</strong> Hydrolyse to 2 monosaccharides. Sucrose (Glucose+Fructose, non-reducing), Maltose (Glucose+Glucose, reducing), Lactose (Galactose+Glucose, reducing).</li>
+              <li><strong>Polysaccharides:</strong> Starch (food storage in plants), Glycogen (food storage in animals), Cellulose (structural).</li>
+            </ul>
+            <div class="formula-box">
+              <span class="label">Reducing vs Non-Reducing Sugars</span>
+              REDUCING: Glucose, Fructose, Maltose, Lactose (free anomeric OH present)
+              NON-REDUCING: Sucrose (no free anomeric OH — glycosidic bond at both anomeric C)
+            </div>
+            <div class="highlight-box trick">
+              💡 <strong>NEET Fact:</strong> Sucrose is non-reducing sugar. Upon hydrolysis (invertase) it gives glucose + fructose (called "invert sugar"). Fructose is the sweetest natural sugar. Glucose can exist as α and β anomers (mutarotation).
+            </div>
+          </div>
+          <div class="section-divider"></div>
+          <div class="practice-section">
+            <h3><span class="icon">PRACTICE</span> Biomolecules</h3>
+            <div class="question-block" id="q11_1">
+              <div class="question-text"><span class="qnum">Q1.</span> Which of the following is a non-reducing sugar?</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q11_1','A','C')"><span class="opt-label">A</span> Glucose</button>
+                <button class="option-btn" onclick="answer('q11_1','B','C')"><span class="opt-label">B</span> Maltose</button>
+                <button class="option-btn" onclick="answer('q11_1','C','C')"><span class="opt-label">C</span> Sucrose</button>
+                <button class="option-btn" onclick="answer('q11_1','D','C')"><span class="opt-label">D</span> Lactose</button>
+              </div>
+              <div class="answer-reveal" id="ans_q11_1">
+                <span class="answer-label">✅ Correct: C</span>
+                <div class="explanation"><strong>Sucrose</strong> is the classic non-reducing sugar. In sucrose, the glycosidic bond is formed between C1 of glucose AND C2 of fructose — BOTH anomeric carbons are involved. No free anomeric –OH exists → cannot open into free aldehyde/ketone form → cannot reduce Tollens'/Fehling's reagent.</div>
+              </div>
+            </div>
+            <div class="question-block" id="q11_2">
+              <div class="question-text"><span class="qnum">Q2.</span> Mutarotation is shown by:</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q11_2','A','D')"><span class="opt-label">A</span> Sucrose only</button>
+                <button class="option-btn" onclick="answer('q11_2','B','D')"><span class="opt-label">B</span> Cellulose</button>
+                <button class="option-btn" onclick="answer('q11_2','C','D')"><span class="opt-label">C</span> Starch</button>
+                <button class="option-btn" onclick="answer('q11_2','D','D')"><span class="opt-label">D</span> Glucose (and other reducing sugars)</button>
+              </div>
+              <div class="answer-reveal" id="ans_q11_2">
+                <span class="answer-label">✅ Correct: D</span>
+                <div class="explanation"><strong>Mutarotation:</strong> The change in optical rotation of a sugar solution over time until equilibrium. Occurs in reducing sugars (glucose, fructose, lactose, maltose) because they can open and reclose their ring, interconverting α and β anomers. α-D-glucose: [α] = +112°, β-D-glucose: [α] = +19°, equilibrium: [α] = +52.5°. Sucrose doesn't show mutarotation.</div>
+              </div>
+            </div>
+            <div class="question-block" id="q11_3">
+              <div class="question-text"><span class="qnum">Q3.</span> The storage polysaccharide in animals is:</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q11_3','A','B')"><span class="opt-label">A</span> Starch</button>
+                <button class="option-btn" onclick="answer('q11_3','B','B')"><span class="opt-label">B</span> Glycogen</button>
+                <button class="option-btn" onclick="answer('q11_3','C','B')"><span class="opt-label">C</span> Cellulose</button>
+                <button class="option-btn" onclick="answer('q11_3','D','B')"><span class="opt-label">D</span> Dextrin</button>
+              </div>
+              <div class="answer-reveal" id="ans_q11_3">
+                <span class="answer-label">✅ Correct: B</span>
+                <div class="explanation"><strong>Glycogen</strong> = "animal starch". Stored in liver and muscle. Highly branched (more than amylopectin). Starch = storage in plants. Cellulose = structural in plants (β-1,4 glycosidic bonds). Glycogen has α-1,4 (main chain) and α-1,6 (branch) glycosidic bonds, same as amylopectin but more branched.</div>
+              </div>
+            </div>
+            <div class="question-block" id="q11_4">
+              <div class="question-text"><span class="qnum">Q4.</span> Which of the following is the correct statement about proteins?</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q11_4','A','B')"><span class="opt-label">A</span> Denaturation breaks peptide bonds</button>
+                <button class="option-btn" onclick="answer('q11_4','B','B')"><span class="opt-label">B</span> Denaturation disrupts secondary/tertiary structure but peptide bonds remain intact</button>
+                <button class="option-btn" onclick="answer('q11_4','C','B')"><span class="opt-label">C</span> Proteins are made of nucleotides</button>
+                <button class="option-btn" onclick="answer('q11_4','D','B')"><span class="opt-label">D</span> All amino acids are acidic</button>
+              </div>
+              <div class="answer-reveal" id="ans_q11_4">
+                <span class="answer-label">✅ Correct: B</span>
+                <div class="explanation"><strong>Denaturation</strong> disrupts the H-bonds, disulfide bridges, hydrophobic interactions etc. that maintain secondary and tertiary structure. The <strong>primary structure (peptide bonds) remains intact</strong>. The protein loses its biological activity. Examples: cooking an egg (albumin denatures), adding acid to milk (casein denatures). Proteins are polymers of amino acids, not nucleotides.</div>
+              </div>
+            </div>
+          </div>
+          <div class="drill-section" style="border-top-color:var(--accent3)">
+            <h3 style="color:var(--accent3)">🔀 Assertion-Reason — Biomolecules</h3>
+            <div class="drill-desc">(A) Both true, R explains | (B) Both true, R doesn't | (C) A true R false | (D) A false R true</div>
+            <div class="ar-block" id="ar11_1">
+              <div class="ar-label">A/R — Carbohydrates</div>
+              <div class="ar-statement assertion"><span>A:</span> Sucrose does not show mutarotation.</div>
+              <div class="ar-statement reason"><span>R:</span> Sucrose has no free anomeric hydroxyl group as both anomeric carbons of glucose and fructose are involved in the glycosidic bond.</div>
+              <div class="ar-options">
+                <button class="option-btn" onclick="answer('ar11_1','A','A')"><span class="opt-label">A</span> Both true, R explains A</button>
+                <button class="option-btn" onclick="answer('ar11_1','B','A')"><span class="opt-label">B</span> Both true, not related</button>
+                <button class="option-btn" onclick="answer('ar11_1','C','A')"><span class="opt-label">C</span> A true, R false</button>
+                <button class="option-btn" onclick="answer('ar11_1','D','A')"><span class="opt-label">D</span> A false, R true</button>
+              </div>
+              <div class="answer-reveal" id="ans_ar11_1">
+                <span class="answer-label">✅ Correct: A</span>
+                <div class="explanation">Both true, R explains A. Mutarotation requires ring opening and reclosing at the anomeric carbon. In sucrose, the anomeric carbon of glucose (C1) and anomeric carbon of fructose (C2) are both locked in the glycosidic bond. No free anomeric –OH means no ring opening → no interconversion between α and β forms → no mutarotation.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="showChapter('ch6')">← Amines</button>
+        <button class="btn btn-primary" onclick="showChapter('ch8')">Next: Polymers →</button>
+      </div>
+    </div>
+
+    <!-- CH8 Polymers -->
+    <div class="page" id="ch8">
+      <div class="chapter-header">
+        <div class="chapter-tag">Class XII · Chapter 15</div>
+        <div class="chapter-title">Polymers</div>
+        <div class="chapter-desc">Classification, addition & condensation polymers, natural & synthetic rubber, Nylon, Bakelite.</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-header">
+          <div class="concept-num">CONCEPT 1</div>
+          <div class="concept-title">Classification & Key Polymers <span class="neet-tag">NEET FAVOURITE</span></div>
+        </div>
+        <div class="concept-body">
+          <div class="theory">
+            <h4>Addition Polymers</h4>
+            <p>Formed by repeated addition of monomers with double bonds. No byproduct. Degree of polymerization = n.</p>
+            <table>
+              <tr><th>Polymer</th><th>Monomer</th><th>Use</th></tr>
+              <tr><td>Polythene (LDPE/HDPE)</td><td>Ethylene (CH₂=CH₂)</td><td>Bags, pipes</td></tr>
+              <tr><td>Polypropylene</td><td>Propylene (CH₃CH=CH₂)</td><td>Ropes, bottles</td></tr>
+              <tr><td>PVC</td><td>Vinyl chloride (CH₂=CHCl)</td><td>Pipes, cables</td></tr>
+              <tr><td>Teflon (PTFE)</td><td>Tetrafluoroethylene</td><td>Non-stick</td></tr>
+              <tr><td>Neoprene</td><td>Chloroprene</td><td>Synthetic rubber</td></tr>
+              <tr><td>Buna-S (SBR)</td><td>Styrene + Butadiene</td><td>Tyres</td></tr>
+            </table>
+            <h4>Condensation Polymers</h4>
+            <p>Formed by condensation with loss of small molecule (H₂O, HCl, NH₃). Involve bifunctional monomers.</p>
+            <table>
+              <tr><th>Polymer</th><th>Monomers</th><th>Bond</th></tr>
+              <tr><td>Nylon-6,6</td><td>Hexamethylenediamine + Adipic acid</td><td>Amide (–CO–NH–)</td></tr>
+              <tr><td>Nylon-6</td><td>Caprolactam (ring opening)</td><td>Amide</td></tr>
+              <tr><td>Dacron/Terylene</td><td>Ethylene glycol + Terephthalic acid</td><td>Ester (–COO–)</td></tr>
+              <tr><td>Bakelite</td><td>Phenol + Formaldehyde</td><td>Methylene bridge</td></tr>
+              <tr><td>Melamine</td><td>Melamine + Formaldehyde</td><td>Cross-linked</td></tr>
+            </table>
+            <div class="highlight-box trick">
+              💡 <strong>NEET Memory Trick:</strong> "Nylon is made from a DIamine and a DIacid" → Nylon-6,6 (6 C in each). Nylon-6 is from ONE monomer (caprolactam). Dacron = polyester (ester bonds). Bakelite = thermosetting (cross-linked, cannot be remoulded). Nylon = thermoplastic (can be remoulded).
+            </div>
+          </div>
+          <div class="section-divider"></div>
+          <div class="practice-section">
+            <h3><span class="icon">PRACTICE</span> Polymers</h3>
+            <div class="question-block" id="q12_1">
+              <div class="question-text"><span class="qnum">Q1.</span> Nylon-6,6 is a condensation polymer of:</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q12_1','A','B')"><span class="opt-label">A</span> Caprolactam</button>
+                <button class="option-btn" onclick="answer('q12_1','B','B')"><span class="opt-label">B</span> Hexamethylenediamine + Adipic acid</button>
+                <button class="option-btn" onclick="answer('q12_1','C','B')"><span class="opt-label">C</span> Ethylene glycol + Terephthalic acid</button>
+                <button class="option-btn" onclick="answer('q12_1','D','B')"><span class="opt-label">D</span> Styrene + Butadiene</button>
+              </div>
+              <div class="answer-reveal" id="ans_q12_1">
+                <span class="answer-label">✅ Correct: B</span>
+                <div class="explanation"><strong>Nylon-6,6</strong>: condensation of hexamethylenediamine [H₂N–(CH₂)₆–NH₂] and adipic acid [HOOC–(CH₂)₄–COOH]. "6,6" means both monomers have 6 carbons. Forms amide (–CO–NH–) bonds. Used in toothbrush bristles, fabric, ropes. Compare Nylon-6 = from caprolactam only (one monomer, ring-opening polymerisation).</div>
+              </div>
+            </div>
+            <div class="question-block" id="q12_2">
+              <div class="question-text"><span class="qnum">Q2.</span> Bakelite is a:</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q12_2','A','C')"><span class="opt-label">A</span> Thermoplastic polymer</button>
+                <button class="option-btn" onclick="answer('q12_2','B','C')"><span class="opt-label">B</span> Natural polymer</button>
+                <button class="option-btn" onclick="answer('q12_2','C','C')"><span class="opt-label">C</span> Thermosetting polymer</button>
+                <button class="option-btn" onclick="answer('q12_2','D','C')"><span class="opt-label">D</span> Elastomer</button>
+              </div>
+              <div class="answer-reveal" id="ans_q12_2">
+                <span class="answer-label">✅ Correct: C</span>
+                <div class="explanation"><strong>Bakelite is a thermosetting polymer</strong> (phenol + formaldehyde). Once set, it cannot be remoulded/recycled (cross-linked structure). Used for electrical switches, handles, bowls. Thermoplastics (like PVC, nylon) can be softened and reshaped on heating. Elastomers (rubber, neoprene, buna-S) have elastic properties.</div>
+              </div>
+            </div>
+            <div class="question-block" id="q12_3">
+              <div class="question-text"><span class="qnum">Q3.</span> Dacron/Terylene contains which type of linkage?</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q12_3','A','C')"><span class="opt-label">A</span> Amide linkage</button>
+                <button class="option-btn" onclick="answer('q12_3','B','C')"><span class="opt-label">B</span> Peptide linkage</button>
+                <button class="option-btn" onclick="answer('q12_3','C','C')"><span class="opt-label">C</span> Ester linkage</button>
+                <button class="option-btn" onclick="answer('q12_3','D','C')"><span class="opt-label">D</span> Glycosidic linkage</button>
+              </div>
+              <div class="answer-reveal" id="ans_q12_3">
+                <span class="answer-label">✅ Correct: C</span>
+                <div class="explanation">Dacron (polyethylene terephthalate, PET) is made from ethylene glycol + terephthalic acid with loss of H₂O. It has <strong>–COO– (ester) linkages</strong>. Used in fabric, bottles, films. It's a polyester. Nylon has amide (–CONH–) linkages (polyamide). Proteins also have amide (peptide) bonds.</div>
+              </div>
+            </div>
+            <div class="question-block" id="q12_4">
+              <div class="question-text"><span class="qnum">Q4.</span> Natural rubber is a polymer of:</div>
+              <div class="options">
+                <button class="option-btn" onclick="answer('q12_4','A','B')"><span class="opt-label">A</span> Chloroprene</button>
+                <button class="option-btn" onclick="answer('q12_4','B','B')"><span class="opt-label">B</span> Isoprene (2-methylbuta-1,3-diene)</button>
+                <button class="option-btn" onclick="answer('q12_4','C','B')"><span class="opt-label">C</span> Styrene</button>
+                <button class="option-btn" onclick="answer('q12_4','D','B')"><span class="opt-label">D</span> Butadiene</button>
+              </div>
+              <div class="answer-reveal" id="ans_q12_4">
+                <span class="answer-label">✅ Correct: B</span>
+                <div class="explanation">Natural rubber = poly(cis-isoprene) = polymer of <strong>2-methylbuta-1,3-diene (isoprene)</strong>. The cis configuration gives rubber its elastic properties. Vulcanisation (heating with S) cross-links chains → harder, less sticky rubber. Neoprene = poly(chloroprene). Buna-S = styrene + butadiene copolymer.</div>
+              </div>
+            </div>
+          </div>
+          <div class="drill-section" style="border-top-color:var(--accent3)">
+            <h3 style="color:var(--accent3)">🔀 Assertion-Reason — Polymers</h3>
+            <div class="drill-desc">(A) Both true, R explains | (B) Both true, R doesn't | (C) A true R false | (D) A false R true</div>
+            <div class="ar-block" id="ar12_1">
+              <div class="ar-label">A/R — Polymers</div>
+              <div class="ar-statement assertion"><span>A:</span> Nylon-6 and Nylon-6,6 are both polyamides but have different monomers.</div>
+              <div class="ar-statement reason"><span>R:</span> Nylon-6 is made by ring-opening polymerisation of caprolactam, while Nylon-6,6 is a condensation polymer of two different difunctional monomers.</div>
+              <div class="ar-options">
+                <button class="option-btn" onclick="answer('ar12_1','A','A')"><span class="opt-label">A</span> Both true, R explains A</button>
+                <button class="option-btn" onclick="answer('ar12_1','B','A')"><span class="opt-label">B</span> Both true, not related</button>
+                <button class="option-btn" onclick="answer('ar12_1','C','A')"><span class="opt-label">C</span> A true, R false</button>
+                <button class="option-btn" onclick="answer('ar12_1','D','A')"><span class="opt-label">D</span> A false, R true</button>
+              </div>
+              <div class="answer-reveal" id="ans_ar12_1">
+                <span class="answer-label">✅ Correct: A</span>
+                <div class="explanation">Both correct. Both are polyamides (–CO–NH– bonds). But: Nylon-6 → from caprolactam (1 monomer, 6 carbons, ring-opening). Nylon-6,6 → from hexamethylenediamine (6C) + adipic acid (6C). Both have amide bonds; difference is in the monomer units and the manufacturing process (ring-opening vs condensation).</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="showChapter('ch7')">← Biomolecules</button>
+        <button class="btn btn-primary" onclick="showChapter('home')">↩ Back to Overview</button>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  // State
+  let correctCount = 0, wrongCount = 0, totalAnswered = 0;
+  const answeredQuestions = new Set();
+
+  function answer(qid, chosen, correct) {
+    if (answeredQuestions.has(qid)) return;
+    answeredQuestions.add(qid);
+    totalAnswered++;
+
+    const block = document.getElementById(qid);
+    const buttons = block.querySelectorAll('.option-btn');
+    const reveal = document.getElementById('ans_' + qid);
+
+    buttons.forEach(btn => {
+      btn.disabled = true;
+      const optLabel = btn.querySelector('.opt-label').textContent.trim();
+      if (optLabel === correct) btn.classList.add('correct');
+      if (optLabel === chosen && chosen !== correct) btn.classList.add('wrong');
+    });
+
+    if (chosen === correct) {
+      correctCount++;
+      document.getElementById('correct-count').textContent = correctCount;
+    } else {
+      wrongCount++;
+      document.getElementById('wrong-count').textContent = wrongCount;
+    }
+
+    if (reveal) reveal.classList.add('show');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const totalQ = 80; // approximate
+    const pct = Math.min(100, Math.round((answeredQuestions.size / totalQ) * 100));
+    document.getElementById('progress-pct').textContent = pct + '%';
+    document.getElementById('progress-fill').style.width = pct + '%';
+  }
+
+  function showChapter(id) {
+    // Hide all pages
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+
+    // Update sidebar
+    document.querySelectorAll('.sidebar-item').forEach(item => item.classList.remove('active'));
+    const items = document.querySelectorAll('.sidebar-item');
+    const mapping = { home: 0, ch1: 1, ch2: 2, ch3: 3, ch4: 4, ch5: 5, ch6: 6, ch7: 7, ch8: 8 };
+    if (mapping[id] !== undefined) {
+      items[mapping[id]].classList.add('active');
+    }
+
+    // Scroll to top
+    document.querySelector('.content').scrollTop = 0;
+  }
+</script>
+</body>
+</html>
+
+<!-- DYNAMIC CONTENT PATCH -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+  // ---- Helper Functions ----
+  function createConceptCard(num, title, tag, bodyHTML) {
+    const div = document.createElement('div');
+    div.className = 'concept-card';
+    div.innerHTML = '<div class="concept-header"><div class="concept-num">' + num + '</div><div class="concept-title">' + title + (tag ? ' <span class="neet-tag">' + tag + '</span>' : '') + '</div></div><div class="concept-body">' + bodyHTML + '</div>';
+    return div;
+  }
+
+  function makeQ(id, qText, options, correct, explanation) {
+    var letters = ['A','B','C','D'];
+    var btns = options.map(function(opt, i) {
+      return '<button class="option-btn" onclick="answer(\'' + id + '\',\'' + letters[i] + '\',\'' + correct + '\')"><span class="opt-label">' + letters[i] + '</span> ' + opt + '</button>';
+    }).join('');
+    return '<div class="question-block" id="' + id + '"><div class="question-text">' + qText + '</div><div class="options">' + btns + '</div><div class="answer-reveal" id="ans_' + id + '"><span class="answer-label">Correct: ' + correct + '</span><div class="explanation">' + explanation + '</div></div></div>';
+  }
+
+  function makeAR(id, assertion, reason, correct, explanation) {
+    var labels = ['Both true, R explains A','Both true, R does NOT explain','A true, R false','A false, R true'];
+    var letters = ['A','B','C','D'];
+    var btns = letters.map(function(l, i) {
+      return '<button class="option-btn" onclick="answer(\'' + id + '\',\'' + l + '\',\'' + correct + '\')"><span class="opt-label">' + l + '</span> ' + labels[i] + '</button>';
+    }).join('');
+    return '<div class="ar-block" id="' + id + '"><div class="ar-label">Assertion-Reason</div><div class="ar-statement assertion"><span>A:</span> ' + assertion + '</div><div class="ar-statement reason"><span>R:</span> ' + reason + '</div><div class="ar-options">' + btns + '</div><div class="answer-reveal" id="ans_' + id + '"><span class="answer-label">Correct: ' + correct + '</span><div class="explanation">' + explanation + '</div></div></div>';
+  }
+
+  function makeRefCard(title, items) {
+    return '<div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;"><div style="font-family:\'Playfair Display\',serif;font-size:0.95rem;color:var(--text);margin-bottom:10px;">' + title + '</div>' + items.map(function(item){ return '<div style="font-size:0.8rem;color:var(--text2);padding:3px 0;border-bottom:1px solid rgba(255,255,255,0.06);">• ' + item + '</div>'; }).join('') + '</div>';
+  }
+
+  // ============ ISOMERISM CARD → CH1 ============
+  var ch1Page = document.getElementById('ch1');
+  var ch1Nav = ch1Page.querySelector('.nav-buttons');
+
+  var isomCard = createConceptCard('CONCEPT 4', 'Isomerism — Complete Classification', 'HIGH PRIORITY',
+    '<div class="theory">' +
+    '<h4>Structural Isomerism Types</h4>' +
+    '<ul>' +
+    '<li><strong>Chain isomerism:</strong> Different carbon skeletons. n-pentane vs isopentane (both C₅H₁₂).</li>' +
+    '<li><strong>Position isomerism:</strong> Same skeleton, different position of substituent/group. Propan-1-ol vs propan-2-ol.</li>' +
+    '<li><strong>Functional group isomerism:</strong> Same formula, different function. CH₃CHO (aldehyde) vs CH₂(OH)CH₂? No — CH₃COCH₃ vs CH₃CH₂CHO (both C₃H₆O).</li>' +
+    '<li><strong>Metamerism:</strong> Different alkyl groups on same functional group (ethers, ketones). CH₃–O–C₂H₅ vs C₂H₅–O–C₂H₅ — different formula. Actually: CH₃–O–C₃H₇ vs C₂H₅–O–C₂H₅ (both C₄H₁₀O).</li>' +
+    '</ul>' +
+    '<h4>Geometric (cis-trans) Isomerism</h4>' +
+    '<p>Condition: (1) Restricted rotation (C=C or ring). (2) Each sp² carbon must bear TWO DIFFERENT groups.</p>' +
+    '<div class="formula-box"><span class="label">Quick test</span>If either carbon of C=C has two identical groups → NO geometric isomerism\nEx: CH₂=CH₂ (no), CH₃CH=CHCH₃ (YES), CH₂=CHCH₃ (NO — one C has 2H)\ncis = same groups same side | trans = same groups opposite sides\nZ = zusammen (same) | E = entgegen (opposite) [CIP priority based]</div>' +
+    '<div class="highlight-box trick">💡 cis isomer: higher dipole moment, lower MP usually. trans isomer: more symmetric, higher MP. E.g. trans-butenedioic acid (fumaric acid) MP 287°C; cis (maleic acid) MP 130°C.</div>' +
+    '<h4>Optical Isomerism</h4>' +
+    '<ul>' +
+    '<li><strong>Chiral centre:</strong> Carbon with 4 different groups (sp³, asymmetric carbon). Condition for optical activity.</li>' +
+    '<li><strong>Enantiomers:</strong> Non-superimposable mirror images. Identical physical properties except rotation of plane-polarised light.</li>' +
+    '<li><strong>Dextrorotatory (+):</strong> Rotates light clockwise. Laevorotatory (–): anticlockwise.</li>' +
+    '<li><strong>Racemic mixture (dl / ±):</strong> 50:50 mixture of enantiomers → optically inactive (rotations cancel).</li>' +
+    '<li><strong>Meso compound:</strong> Has chiral centres but achiral (internal plane of symmetry). Single compound, optically inactive.</li>' +
+    '</ul>' +
+    '<div class="formula-box"><span class="label">Stereoisomer Count</span>Max stereoisomers = 2ⁿ (n = chiral centres)\nMeso compounds reduce the count\nEx: 2,3-dichlorobutane → 2 chiral C → theoretically 4 → but 1 meso → actual = 3\nEx: 2-bromobutane → 1 chiral C → 2 enantiomers (R & S)</div>' +
+    '<div class="highlight-box warning">⚠️ SN1 → Racemisation (planar carbocation). SN2 → Inversion of configuration (Walden inversion). NEET tests this constantly!</div>' +
+    '</div>' +
+    '<div class="section-divider"></div>' +
+    '<div class="practice-section"><h3><span class="icon">PRACTICE</span> Isomerism</h3>' +
+    makeQ('dyn_iso1', '<span class="qnum">Q1.</span> Geometric isomerism is NOT possible in:',
+      ['but-2-ene','2-methylbut-2-ene','but-1-ene','2-butene'],
+      'C',
+      'but-1-ene: CH₂=CH–CH₂–CH₃. The terminal CH₂ carbon has TWO identical H atoms. The condition for geometric isomerism: each doubly-bonded carbon must have two DIFFERENT groups. Since C1 has H,H (identical) → no geometric isomerism. but-2-ene and 2-methylbut-2-ene both have the C=C with two different groups on each carbon.') +
+    makeQ('dyn_iso2', '<span class="qnum">Q2.</span> How many stereoisomers does 2,3-dichlorobutane have?',
+      ['2','4','3','6'],
+      'C',
+      '2,3-dichlorobutane has 2 chiral centres → theoretically 2² = 4. But (2R,3S) and (2S,3R) forms are identical = meso compound (internal plane of symmetry between C2 and C3). So: (2R,3R), (2S,3S) [pair of enantiomers] + 1 meso = 3 stereoisomers total. The meso form is achiral despite having chiral centres!') +
+    makeQ('dyn_iso3', '<span class="qnum">Q3.</span> A racemic mixture is:',
+      ['A meso compound','An enantiomer with zero rotation','Equimolar mixture of two enantiomers, optically inactive','A single chiral compound'],
+      'C',
+      'Racemic mixture (dl or ± form): contains EQUAL amounts of (+) and (–) enantiomers. The clockwise rotation of one exactly cancels the anticlockwise rotation of the other → net optical rotation = 0 → optically inactive. This is DIFFERENT from a meso compound (which is a single compound, not a mixture).') +
+    makeQ('dyn_iso4', '<span class="qnum">Q4.</span> Which of the following has a chiral centre?',
+      ['CH₂Cl₂','CHCl₃','CH₃CHClCH₃','CH₃CHClCH₂CH₃'],
+      'D',
+      'CH₃CHClCH₂CH₃ = 2-chlorobutane. C2 is bonded to: H, Cl, CH₃, and CH₂CH₃ — four different groups → chiral centre. CH₂Cl₂: carbon has H,H,Cl,Cl — only 2 different types, not chiral. CHCl₃: H,Cl,Cl,Cl — not chiral. CH₃CHClCH₃ (2-chloropropane): C2 has H,Cl,CH₃,CH₃ — two identical CH₃ groups → NOT chiral.') +
+    '</div>' +
+    '<div class="drill-section" style="border-top-color:var(--accent3)">' +
+    '<h3 style="color:var(--accent3)">🔀 Assertion-Reason — Isomerism</h3>' +
+    '<div class="drill-desc">(A) Both true, R explains | (B) Both true, not related | (C) A true R false | (D) A false R true</div>' +
+    makeAR('dyn_ar_iso1',
+      'Meso-tartaric acid is optically inactive despite having two chiral centres.',
+      'Meso compounds possess an internal plane of symmetry, causing one half of the molecule to act as the mirror image of the other half, resulting in internal compensation of optical rotation.',
+      'A',
+      'Both are TRUE and R correctly explains A. In meso-tartaric acid (2R,3S configuration), the molecule has C2 symmetry — the top half is the mirror image of the bottom half. The dextro rotation from one chiral centre is internally cancelled by the laevo rotation from the other. Result: a single, pure, optically inactive compound — not a mixture. Key distinction from racemic mixture (which is a mixture of two compounds).') +
+    '</div>'
+  );
+  ch1Page.insertBefore(isomCard, ch1Nav);
+
+  // ============ PURIFICATION CARD → CH1 ============
+  var purCard = createConceptCard('CONCEPT 5', 'Purification Methods & Qualitative Analysis', '',
+    '<div class="theory">' +
+    '<h4>Methods of Purification — Summary Table</h4>' +
+    '<table><tr><th>Method</th><th>Principle</th><th>Examples</th></tr>' +
+    '<tr><td>Sublimation</td><td>Solid → Gas directly</td><td>Camphor, naphthalene, anthracene, benzoic acid, iodine</td></tr>' +
+    '<tr><td>Crystallisation</td><td>Different solubility at diff. T</td><td>Alum, benzoic acid, sugar</td></tr>' +
+    '<tr><td>Simple Distillation</td><td>BP difference > 25°C</td><td>Ether from ethanol, acetone from water</td></tr>' +
+    '<tr><td>Fractional Distillation</td><td>Close BPs, fractionating column</td><td>Petroleum refining, acetone/water</td></tr>' +
+    '<tr><td>Steam Distillation</td><td>Immiscible + volatile with steam</td><td>Aniline (BP 184°C → distils at 98°C)</td></tr>' +
+    '<tr><td>Chromatography</td><td>Differential adsorption/partition</td><td>Amino acids, plant pigments (TLC, column, paper)</td></tr>' +
+    '</table>' +
+    '<h4>Lassaigne\'s Test (Qualitative Detection)</h4>' +
+    '<ul>' +
+    '<li><strong>Nitrogen:</strong> Na fusion → NaCN → + FeSO₄ + FeCl₃/HCl → Prussian blue Fe₄[Fe(CN)₆]₃</li>' +
+    '<li><strong>Sulphur:</strong> Na fusion → Na₂S → + sodium nitroprusside → violet/purple colour</li>' +
+    '<li><strong>Halogen:</strong> Na fusion → NaX → + AgNO₃ + HNO₃ → AgCl (white), AgBr (pale yellow), AgI (yellow)</li>' +
+    '<li><strong>Both N & S present:</strong> NaSCN forms (not NaCN) → NO Prussian blue → use nitroprusside for S</li>' +
+    '</ul>' +
+    '<div class="highlight-box trick">💡 AgCl = soluble in NH₃ | AgBr = sparingly soluble in NH₃ | AgI = insoluble in NH₃. This helps identify the halogen!</div>' +
+    '<h4>Quantitative Analysis (Estimation)</h4>' +
+    '<ul>' +
+    '<li><strong>C & H:</strong> Liebig\'s combustion → CO₂ absorbed in KOH, H₂O in CaCl₂/anhydrous CaCl₂</li>' +
+    '<li><strong>N:</strong> Dumas (N₂ gas over KOH) or Kjeldahl (NH₃ titration — NOT for nitro/azo/ring-N compounds)</li>' +
+    '<li><strong>Halogen:</strong> Carius method → AgX precipitate, weigh</li>' +
+    '<li><strong>Sulphur:</strong> Carius → BaSO₄ precipitate, weigh</li>' +
+    '</ul>' +
+    '</div>' +
+    '<div class="section-divider"></div>' +
+    '<div class="practice-section"><h3><span class="icon">PRACTICE</span> Purification & Analysis</h3>' +
+    makeQ('dyn_pur1', '<span class="qnum">Q1.</span> Camphor is purified by:',
+      ['Distillation','Crystallisation','Sublimation','Chromatography'],
+      'C',
+      'Camphor sublimes readily (solid → vapour directly without melting). Purification by sublimation is ideal for substances that sublime: camphor, naphthalene, anthracene, benzoic acid, iodine. The vapour is collected on a cold surface (inverted funnel with ice/cold water), giving pure crystals.') +
+    makeQ('dyn_pur2', '<span class="qnum">Q2.</span> Lassaigne\'s test for nitrogen uses:',
+      ['AgNO₃ solution','Sodium nitroprusside','FeSO₄ then FeCl₃/HCl','Bromine water'],
+      'C',
+      'Lassaigne\'s extract (contains NaCN if N present) + FeSO₄ → Fe²⁺ + CN⁻ → ferrocyanide [Fe(CN)₆]⁴⁻. Then + FeCl₃ → Fe³⁺ reacts with ferrocyanide → Prussian blue Fe₄[Fe(CN)₆]₃. This deep blue colour is the positive test for nitrogen. Sodium nitroprusside tests for SULPHUR (violet colour with Na₂S).') +
+    makeQ('dyn_pur3', '<span class="qnum">Q3.</span> Kjeldahl\'s method CANNOT estimate nitrogen in:',
+      ['Urea','Ammonium sulphate','Pyridine (ring nitrogen)','Glycine (amino acid)'],
+      'C',
+      'Kjeldahl\'s method works by converting N → (NH₄)₂SO₄ → NH₃ → titration. This works for amino groups, amido groups. It FAILS for: (1) Nitro compounds (–NO₂), (2) Azo compounds (–N=N–), (3) Ring nitrogen compounds like pyridine, quinoline, pyrrole. For these, use DUMAS method (combustion → N₂ gas → measure volume over KOH solution).') +
+    makeQ('dyn_pur4', '<span class="qnum">Q4.</span> Aniline (BP 184°C) can be purified at ~98°C by:',
+      ['Fractional distillation','Steam distillation','Sublimation','Vacuum distillation'],
+      'B',
+      'Steam distillation: aniline is immiscible with water and volatile enough to co-distil with steam. At 98°C, P(steam) + P(aniline) = 1 atm → mixture distils. This allows purification at much lower temperature than BP (184°C), preventing decomposition. Aniline is obtained in the distillate and separated from water (it forms a separate layer or is extracted).') +
+    '</div>' +
+    '<div class="drill-section" style="border-top-color:var(--accent3)">' +
+    '<h3 style="color:var(--accent3)">🔀 A/R — Purification</h3>' +
+    '<div class="drill-desc">(A) Both true, R explains | (B) Both true, not related | (C) A true R false | (D) A false R true</div>' +
+    makeAR('dyn_ar_pur1',
+      'The presence of nitrogen in an organic compound is detected by Prussian blue colour in Lassaigne\'s test.',
+      'In the Lassaigne\'s test, nitrogen in the organic compound is converted to NaCN on fusion with sodium, which then forms Prussian blue with iron salts.',
+      'A',
+      'Both true, R correctly explains A. Sequence: Org. compound + Na (fusion) → NaCN (sodium cyanide from N). Lassaigne\'s extract + FeSO₄ → [Fe(CN)₆]⁴⁻ (ferrocyanide). Then + FeCl₃ + HCl → Fe₄[Fe(CN)₆]₃ (Prussian blue). The deep blue colour is the definitive positive result for nitrogen detection. If BOTH N and S are present, NaSCN forms instead of NaCN, so Prussian blue test fails for N — use nitroprusside for S.') +
+    '</div>'
+  );
+  ch1Page.insertBefore(purCard, ch1Nav);
+
+  // ============ ELIMINATION CARD → CH3 ============
+  var ch3Page = document.getElementById('ch3');
+  var ch3Nav = ch3Page.querySelector('.nav-buttons');
+
+  var elimCard = createConceptCard('CONCEPT 2', 'Elimination Reactions (E1 & E2) & Grignard Reagent', 'HIGH PRIORITY',
+    '<div class="theory">' +
+    '<h4>E2 vs E1 — Comparison</h4>' +
+    '<table><tr><th>Feature</th><th>E2</th><th>E1</th></tr>' +
+    '<tr><td>Steps</td><td>1 (concerted)</td><td>2 (carbocation intermediate)</td></tr>' +
+    '<tr><td>Rate</td><td>k[RX][Base] (bimolecular)</td><td>k[RX] (unimolecular)</td></tr>' +
+    '<tr><td>Base</td><td>Strong base (KOH/alc, t-BuOK)</td><td>Weak base / no base</td></tr>' +
+    '<tr><td>Substrate</td><td>All, best with 2°, 3°</td><td>3° > 2° (need stable carbocation)</td></tr>' +
+    '<tr><td>Solvent</td><td>Polar aprotic or alcoholic</td><td>Polar protic (water, EtOH)</td></tr>' +
+    '<tr><td>Product rule</td><td>Saytzeff (normal) or Hofmann (bulky base)</td><td>Saytzeff</td></tr>' +
+    '</table>' +
+    '<div class="formula-box"><span class="label">Key Memory Rules</span>aq. KOH → Substitution (SN)\nalc. KOH (alcoholic KOH) → Elimination (E)\nBulky base (t-BuOK) → Hofmann product (less substituted alkene)\nNormal strong base (KOH/alc) → Saytzeff product (more substituted alkene)</div>' +
+    '<h4>Grignard Reagent (RMgX)</h4>' +
+    '<p>Prepared: RX + Mg → RMgX in dry ether. C–Mg bond is highly polar: C^δ⁻–Mg^δ⁺. Acts as a strong nucleophile.</p>' +
+    '<table><tr><th>Reacts with</th><th>Product</th></tr>' +
+    '<tr><td>H₂O, ROH, NH₃</td><td>R–H (hydrocarbon)</td></tr>' +
+    '<tr><td>HCHO (formaldehyde)</td><td>Primary alcohol (1 extra C)</td></tr>' +
+    '<tr><td>RCHO (aldehyde)</td><td>Secondary alcohol</td></tr>' +
+    '<tr><td>R₂CO (ketone)</td><td>Tertiary alcohol</td></tr>' +
+    '<tr><td>CO₂ → H₃O⁺</td><td>Carboxylic acid (1 extra C)</td></tr>' +
+    '<tr><td>Ester (2 equiv)</td><td>Tertiary alcohol</td></tr>' +
+    '</table>' +
+    '<div class="highlight-box warning">⚠️ Grignard reagent MUST be prepared in ABSOLUTELY DRY conditions. Even trace water destroys it (RMgX + H₂O → RH + Mg(OH)X).</div>' +
+    '</div>' +
+    '<div class="section-divider"></div>' +
+    '<div class="practice-section"><h3><span class="icon">PRACTICE</span> Elimination & Grignard</h3>' +
+    makeQ('dyn_eli1', '<span class="qnum">Q1.</span> CH₃CH₂Br + alcoholic KOH gives:',
+      ['Ethanol','Ethene','Ethane','Diethyl ether'],
+      'B',
+      'Alcoholic KOH = KOH dissolved in ethanol. In this medium, OH⁻ acts as a BASE (not nucleophile) and removes β-H from ethyl bromide → E2 elimination → CH₂=CH₂ (ethene). Aqueous KOH would give substitution → ethanol. Remember: aq. KOH → SN (alcohol), alc. KOH → E (alkene). This is tested in NEET almost every year!') +
+    makeQ('dyn_eli2', '<span class="qnum">Q2.</span> The major product of dehydrohalogenation of 2-bromobutane with KOH/alc is:',
+      ['But-1-ene','But-2-ene','1-butanol','2-butanol'],
+      'B',
+      'Alcoholic KOH causes E2 elimination. Saytzeff\'s rule: major product = MORE substituted alkene (more stable). 2-bromobutane can give: but-1-ene (CH₂=CHCH₂CH₃, monosubstituted) or but-2-ene (CH₃CH=CHCH₃, disubstituted). But-2-ene is more stable (more substituted) → major product (Saytzeff product). But-1-ene is Hofmann product (with bulky base).') +
+    makeQ('dyn_eli3', '<span class="qnum">Q3.</span> CH₃MgBr reacts with CO₂ then H₃O⁺ to give:',
+      ['Methanol','Ethanoic acid (acetic acid)','Formaldehyde','Ethanol'],
+      'B',
+      'Grignard + CO₂: CH₃MgBr + CO₂ → CH₃COOMgBr → H₃O⁺ → CH₃COOH (acetic acid, ethanoic acid). This adds ONE carbon to the Grignard alkyl group. CH₃MgBr (1C Grignard) → CH₃COOH (2C acid). General reaction: RMgX + CO₂ → RCOOH. This is one of the most useful synthetic methods for making carboxylic acids.') +
+    makeQ('dyn_eli4', '<span class="qnum">Q4.</span> Which product does phenylmagnesium bromide (PhMgBr) give with dry ice (CO₂)?',
+      ['Benzene','Benzoic acid','Phenol','Benzaldehyde'],
+      'B',
+      'PhMgBr (phenyl Grignard) + CO₂ (dry ice) → PhCOOMgBr → H₃O⁺ → C₆H₅COOH (benzoic acid). Dry ice IS CO₂. The Grignard adds to CO₂ to give a carboxylate salt which on acidification gives carboxylic acid. This is a classic synthesis of aromatic carboxylic acids from aryl halides via Grignard.') +
+    '</div>' +
+    '<div class="drill-section" style="border-top-color:var(--accent3)">' +
+    '<h3 style="color:var(--accent3)">🔀 A/R — Elimination</h3>' +
+    '<div class="drill-desc">(A) Both true, R explains | (B) Both true, not related | (C) A true R false | (D) A false R true</div>' +
+    makeAR('dyn_ar_eli1',
+      'Alcoholic KOH gives alkene while aqueous KOH gives alcohol with alkyl halides.',
+      'In alcoholic medium, the poorly solvated OH⁻ acts preferentially as a base (abstracting β-H), while in aqueous medium the well-solvated OH⁻ prefers to act as a nucleophile (attacking α-carbon).',
+      'A',
+      'Both true, R correctly explains A. The key difference is solvation of OH⁻. In water (protic solvent): OH⁻ is heavily H-bonded and solvated → less reactive, prefers SN2 at α-carbon. In alcohol: OH⁻ is less solvated → more reactive as a base → abstracts β-H → E2 elimination → alkene. Temperature also matters: high temp favours elimination.') +
+    '</div>' +
+    '<div class="drill-section">' +
+    '<h3>🎯 Multi-Concept Drill — Haloalkanes</h3>' +
+    '<div class="drill-desc">Integrating SN1, SN2, E1, E2, stereochemistry, and Grignard.</div>' +
+    makeQ('dyn_mc3_1', '<span class="qnum">MC1.</span> (R)-2-bromobutane + NaOH in DMSO gives:',
+      ['(R)-2-butanol','(S)-2-butanol','Racemic 2-butanol','But-2-ene'],
+      'B',
+      'DMSO (polar aprotic solvent) promotes SN2. NaOH provides strong nucleophile OH⁻. SN2 = one-step back-side attack = INVERSION of configuration. (R)-2-bromobutane → OH⁻ attacks from back → (S)-2-butanol. If aqueous ethanol (protic) → SN1 → planar carbocation → attack from both faces → RACEMIC mixture.') +
+    makeQ('dyn_mc3_2', '<span class="qnum">MC2.</span> What is the product when 1-bromopropane reacts with Mg in dry ether, then with acetaldehyde (CH₃CHO), then H₃O⁺?',
+      ['1-propanol','Pentan-2-ol','Butan-1-ol','Propanoic acid'],
+      'B',
+      '1-bromopropane + Mg → CH₃CH₂CH₂MgBr (propyl Grignard). + CH₃CHO (aldehyde) → addition to C=O → CH₃CH(OMgBr)CH₂CH₂CH₃. + H₃O⁺ → CH₃CH(OH)CH₂CH₂CH₃ = pentan-2-ol (secondary alcohol). Rule: Grignard + RCHO → secondary alcohol with (R + Grignard alkyl) carbons. 3C (propyl) + 2C (acetaldehyde) = 5C alcohol = pentan-2-ol.') +
+    '</div>'
+  );
+  ch3Page.insertBefore(elimCard, ch3Nav);
+
+  // ============ CARBOXYLIC ACIDS CARD → CH5 ============
+  var ch5Page = document.getElementById('ch5');
+  var ch5Nav = ch5Page.querySelector('.nav-buttons');
+
+  var carboxCard = createConceptCard('CONCEPT 2', 'Carboxylic Acids — Acidity, Reactions & Named Reactions', 'MOST ASKED',
+    '<div class="theory">' +
+    '<h4>Acidity of Carboxylic Acids</h4>' +
+    '<p>RCOOH ⇌ RCOO⁻ + H⁺. More stable RCOO⁻ = stronger acid = lower pKa.</p>' +
+    '<div class="formula-box"><span class="label">Acidity Order</span>Electron withdrawing near COOH → stabilise COO⁻ → stronger acid\nCl₃CCOOH > Cl₂CHCOOH > ClCH₂COOH > CH₃COOH > HCOOH? No!\nHCOOH (pKa 3.74) > CH₃COOH (pKa 4.74) — H has no +I effect\nCF₃COOH > CCl₃COOH (F more electronegative)\nFor same group: closer to COOH = more effect (α > β > γ)</div>' +
+    '<h4>Key Reactions of Carboxylic Acids</h4>' +
+    '<ul>' +
+    '<li><strong>Esterification:</strong> RCOOH + R\'OH → RCOOR\' + H₂O (H⁺ cat, reversible, Fischer esterification)</li>' +
+    '<li><strong>Reduction:</strong> LiAlH₄ → primary alcohol (RCOOH → RCH₂OH). NaBH₄ does NOT reduce RCOOH!</li>' +
+    '<li><strong>HVZ reaction:</strong> RCOOH + Cl₂/Br₂ + red P → α-halocarboxylic acid (at α-carbon only)</li>' +
+    '<li><strong>Decarboxylation:</strong> RCOONa + NaOH/CaO (soda lime) → R–H + Na₂CO₃</li>' +
+    '<li><strong>Kolbe\'s electrolysis:</strong> 2RCOONa → R–R + 2CO₂ + H₂ (anode: R–R; cathode: H₂)</li>' +
+    '<li><strong>With PCl₅ or SOCl₂:</strong> RCOOH → RCOCl (acyl chloride)</li>' +
+    '</ul>' +
+    '<div class="highlight-box important">📌 KEY DISTINCTION: NaBH₄ reduces ONLY aldehydes and ketones. LiAlH₄ reduces aldehyde, ketone, ester, carboxylic acid, amide. B₂H₆ (diborane) also reduces RCOOH to primary alcohol.</div>' +
+    '<div class="highlight-box trick">💡 HVZ trick: Only α-halogenation (next to COOH). Not applicable to formic acid (no α-carbon). Product is used to make α-hydroxy acids (by SN2 with OH⁻) or α-amino acids.</div>' +
+    '</div>' +
+    '<div class="section-divider"></div>' +
+    '<div class="practice-section"><h3><span class="icon">PRACTICE</span> Carboxylic Acids</h3>' +
+    makeQ('dyn_ca1', '<span class="qnum">Q1.</span> Acidity order: CH₃COOH, F₃CCOOH, Cl₃CCOOH, ClCH₂COOH. Strongest to weakest?',
+      ['CH₃COOH > Cl > Cl₃ > F₃','F₃CCOOH > Cl₃CCOOH > ClCH₂COOH > CH₃COOH','Cl₃CCOOH > F₃CCOOH > ClCH₂COOH > CH₃COOH','All equal'],
+      'B',
+      'F₃CCOOH > Cl₃CCOOH > ClCH₂COOH > CH₃COOH. F has the highest electronegativity → greatest –I effect → CF₃COO⁻ most stable → strongest acid. Three Cl atoms > one Cl atom in stabilising COO⁻. CH₃ group has +I effect → destabilises COO⁻ → weakest acid. This order follows the electron-withdrawing power.') +
+    makeQ('dyn_ca2', '<span class="qnum">Q2.</span> CH₃COONa + NaOH + CaO (soda lime), heat gives:',
+      ['Ethane','Methane','Ethene','CO₂'],
+      'B',
+      'Soda lime decarboxylation: RCOONa + NaOH/CaO → R–H + Na₂CO₃. CH₃COONa → CH₄ (methane). The carboxylate loses CO₂ and the alkyl group gains H. Number of carbons in product = n–1 (one less than acid). Acetic acid (2C) → methane (1C). Propanoate (3C) → ethane (2C).') +
+    makeQ('dyn_ca3', '<span class="qnum">Q3.</span> Which reagent converts RCOOH directly to RCH₂OH?',
+      ['NaBH₄','H₂/Ni','LiAlH₄','KMnO₄'],
+      'C',
+      'LiAlH₄ (LAH) is a powerful reducing agent that reduces RCOOH → RCH₂OH (primary alcohol). NaBH₄ is too mild to reduce carboxylic acids (only reduces aldehydes and ketones). H₂/Ni is for hydrogenation of C=C bonds. KMnO₄ is an oxidising agent, not a reducing agent. B₂H₆ (diborane) also works but is less commonly available.') +
+    makeQ('dyn_ca4', '<span class="qnum">Q4.</span> The product of HVZ reaction of propanoic acid with Br₂/red P is:',
+      ['3-bromopropanoic acid','2-bromopropanoic acid','1-bromopropane','Malonyl bromide'],
+      'B',
+      'HVZ (Hell-Volhard-Zelinsky) reaction: RCOOH + Br₂ + red P → α-bromocarboxylic acid. The halogen goes to the α-carbon (carbon adjacent to COOH). Propanoic acid: CH₃CH₂COOH → α-C is C2. Product: CH₃CHBrCOOH = 2-bromopropanoic acid. This is the starting material for α-amino acids synthesis (e.g., → alanine by SN2 with NH₃).') +
+    '</div>' +
+    '<div class="drill-section" style="border-top-color:var(--accent3)">' +
+    '<h3 style="color:var(--accent3)">🔀 A/R — Carboxylic Acids</h3>' +
+    '<div class="drill-desc">(A) Both true, R explains | (B) Both true, not related | (C) A true R false | (D) A false R true</div>' +
+    makeAR('dyn_ar_ca1',
+      'Formic acid (HCOOH) is a stronger acid than acetic acid (CH₃COOH).',
+      'The methyl group in acetic acid has a +I (electron-donating inductive) effect, which destabilises the acetate anion (CH₃COO⁻), making it less stable and thus making acetic acid a weaker acid.',
+      'A',
+      'Both TRUE. R correctly explains A. HCOOH: pKa = 3.74. CH₃COOH: pKa = 4.74. In formic acid, H has no +I effect on the formate (HCOO⁻). In acetic acid, –CH₃ donates electrons (+I) toward –COO⁻, making the negative charge less stable → harder to form the anion → weaker acid than formic acid.') +
+    '</div>'
+  );
+  ch5Page.insertBefore(carboxCard, ch5Nav);
+
+  // ============ QUICK REFERENCE SECTION → HOME PAGE ============
+  var homePage = document.getElementById('home');
+  var qrDiv = document.createElement('div');
+  qrDiv.style.marginTop = '40px';
+  qrDiv.innerHTML = '<div style="font-family:\'Playfair Display\',serif;font-size:1.5rem;color:var(--text);margin-bottom:6px;">⚡ NEET Quick-Fire Reference</div>' +
+    '<div style="color:var(--text2);font-size:0.88rem;margin-bottom:20px;font-family:\'JetBrains Mono\',monospace;">Highest-yield facts condensed • Review daily in final week</div>' +
+    '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;">' +
+    makeRefCard('🧪 Hybridisation at a Glance', [
+      'sp³ → 109.5° → Tetrahedral (alkanes, alcohols)',
+      'sp² → 120° → Trigonal planar (alkenes, benzene, C=O)',
+      'sp → 180° → Linear (alkynes, allenes)',
+      's-character: sp(50%) > sp²(33%) > sp³(25%)',
+      'More s-char → shorter bond, more acidic H, stronger bond',
+      'Benzene C–C = 139 pm (between 134 & 154 pm)'
+    ]) +
+    makeRefCard('🔴 Markovnikov & Anti-Markovnikov', [
+      'Markovnikov: H goes to C with more H already',
+      'Anti-Markovnikov (peroxide): ONLY HBr shows this',
+      'HCl & HI do NOT show peroxide effect',
+      'Hydroboration: anti-Markovnikov + syn addition',
+      'Lindlar\'s cat: alkyne → CIS alkene',
+      'Na/liq.NH₃ (Birch-like): alkyne → TRANS alkene',
+      'Ozonolysis (Zn/H₂O): C=C → aldehyde/ketone',
+      'Ozonolysis (H₂O₂): C=C → carboxylic acid'
+    ]) +
+    makeRefCard('⚡ Reactivity & Stability Orders', [
+      'Carbocation: 3° > 2° > 1° > CH₃⁺ (allylic/benzylic ≈ 3°)',
+      'Free radical: 3° > 2° > 1° > CH₃•',
+      'SN2 rate: CH₃X > 1° > 2° > 3°',
+      'SN1 rate: 3° > 2° > 1° > CH₃X',
+      'Halogen reactivity: F₂ > Cl₂ > Br₂ > I₂',
+      'Halogen selectivity: I₂ > Br₂ > Cl₂ > F₂',
+      'Nucleophilic addition: HCHO > RCHO > RCOR\'',
+      'Acid strength: CCl₃COOH > CHCl₂COOH > ClCH₂COOH > CH₃COOH'
+    ]) +
+    makeRefCard('🟡 EAS — Director Groups', [
+      'o/p directors (activating): –OH, –NH₂, –OR, –R',
+      'o/p directors (deactivating): –F, –Cl, –Br, –I',
+      'm directors (deactivating): –NO₂, –CN, –CHO, –COOH, –SO₃H',
+      'Halogens: DEACTIVATING but O/P DIRECTING ← big NEET trap',
+      'Activating = EDG (donate electrons to ring)',
+      'Deactivating = EWG (withdraw electrons from ring)',
+      'EAS intermediate = σ complex (arenium ion/Wheland)'
+    ]) +
+    makeRefCard('🟢 Named Reactions Master List', [
+      'Aldol: α-H + dil NaOH → β-hydroxy aldehyde/ketone',
+      'Cannizzaro: no α-H + conc NaOH → alcohol + acid salt',
+      'Tollens: Ag⁺/NH₃ → silver mirror (ALL aldehydes)',
+      'Fehling: Cu²⁺ alkaline → red Cu₂O (aliphatic ald. only)',
+      'Clemmensen: C=O→CH₂, Zn-Hg/conc HCl (ACIDIC medium)',
+      'Wolff-Kishner: C=O→CH₂, NH₂NH₂/KOH/EG (BASIC medium)',
+      'HVZ: α-halogenation of carboxylic acids (X₂ + red P)',
+      'Kolbe (phenol): CO₂/NaOH/heat → salicylate (ortho COOH)',
+      'Reimer-Tiemann: CHCl₃/KOH → o-hydroxybenzaldehyde',
+      'Sandmeyer: ArN₂⁺ + CuX → ArX (Cl, Br, CN)',
+      'Balz-Schiemann: ArN₂⁺ + HBF₄ → ArF + N₂ + BF₃'
+    ]) +
+    makeRefCard('🔵 Amines — Critical Facts', [
+      'Aq. basicity: (CH₃)₂NH > CH₃NH₂ > (CH₃)₃N > NH₃ > ArNH₂',
+      'Gas phase: (CH₃)₃N > (CH₃)₂NH > CH₃NH₂ > NH₃',
+      'Aniline weak base: lone pair delocalized in ring',
+      'p-NO₂ aniline << aniline (–M withdraws lone pair)',
+      'p-CH₃ aniline > aniline (+I donates, activates –NH₂)',
+      'Gabriel synthesis: pure 1° aliphatic amine (not ArNH₂)',
+      'Hinsberg test: 1° amine → KOH soluble; 2° → insoluble; 3° → no rxn',
+      'Diazonium salt: stable only at 0-5°C in acidic solution',
+      'Azo coupling: diazonium + phenol(alkaline)/aniline → –N=N– dye'
+    ]) +
+    makeRefCard('🟣 Biomolecules — Key Facts', [
+      'Reducing sugars: glucose, fructose, maltose, lactose (free anomeric –OH)',
+      'NON-REDUCING: SUCROSE (both anomeric C in glycosidic bond)',
+      'Starch = plant storage | Glycogen = animal storage (more branched)',
+      'Cellulose: β-1,4 glycosidic bonds (humans cannot digest)',
+      'Amylose (unbranched) + Amylopectin (branched) = Starch',
+      'Mutarotation: α↔β interconversion, shown by reducing sugars',
+      'α-D-glucose: +112° | β-D-glucose: +19° | equilibrium: +52.5°',
+      'Denaturation: disrupts 2°/3°/4° structure, NOT 1° (peptide bonds)',
+      'DNA: deoxyribose + A,T,G,C | RNA: ribose + A,U,G,C',
+      'Vitamin A,D,E,K = fat-soluble | B,C = water-soluble'
+    ]) +
+    makeRefCard('🟠 Polymers — Complete Reference', [
+      'Nylon-6,6: hexamethylenediamine(6C) + adipic acid(6C) → amide',
+      'Nylon-6: caprolactam ring-opening → amide bonds',
+      'Dacron/PET/Terylene: ethylene glycol + terephthalic acid → ester',
+      'Bakelite: phenol + HCHO → thermosetting (cross-linked)',
+      'Melamine-formaldehyde: thermosetting, crockery',
+      'Natural rubber: poly(cis-1,4-isoprene)',
+      'Vulcanisation: rubber + S → cross-linked, harder',
+      'Neoprene: poly(chloroprene) — oil resistant',
+      'Buna-S (SBR): styrene + butadiene (tyres)',
+      'Teflon: poly(CF₂=CF₂) — non-stick, highest chem resistance',
+      'Biodegradable: PHBV, nylon-2-nylon-6 poly-β-hydroxybutyrate'
+    ]) +
+    '</div>';
+  homePage.appendChild(qrDiv);
+
+  console.log('All dynamic content loaded.');
+});
+</script>
